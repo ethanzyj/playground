@@ -1,9 +1,9 @@
 // Shared problem rendering (statement, choices, passage, explanation, word check).
 // Every function returns an HTML string; all content text is escaped first.
 
-import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=20261213-1";
-import { renderFigure } from "./figures.mjs?v=20261213-1";
-import { SECTION_BY_ID } from "./taxonomy.mjs?v=20261213-1";
+import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140336";
+import { renderFigure } from "./figures.mjs?v=202612140336";
+import { SECTION_BY_ID } from "./taxonomy.mjs?v=202612140336";
 
 const INSTRUCTIONS = {
   synonym: "synonymInstruction",

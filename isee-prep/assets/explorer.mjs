@@ -1,6 +1,6 @@
 // Problem Explorer: filters, progress overview, paginated cards, answer checking.
 
-import { escapeHtml } from "./rich-text.mjs?v=20261213-1";
+import { escapeHtml } from "./rich-text.mjs?v=202612140336";
 import {
   PROBLEM_PROGRESS_OPTIONS,
   summarizeProgress,
@@ -8,8 +8,8 @@ import {
   recordAttempt,
   clearAttempt,
   exportProgress
-} from "./progress.mjs?v=20261213-1";
-import { PROBLEM_TYPES, DIFFICULTIES, PROBLEM_SECTIONS, SECTION_BY_ID } from "./taxonomy.mjs?v=20261213-1";
+} from "./progress.mjs?v=202612140336";
+import { PROBLEM_TYPES, DIFFICULTIES, PROBLEM_SECTIONS, SECTION_BY_ID } from "./taxonomy.mjs?v=202612140336";
 
 export const PAGE_SIZE = 12;
 

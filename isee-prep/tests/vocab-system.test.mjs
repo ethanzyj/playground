@@ -17,10 +17,12 @@ import {
   dailyCheckSize,
   emptyWord,
   errorRate,
+  hardPending,
   judgeSet,
   meetsThreshold,
   normalizeState,
   probeWeight,
+  recentlyMissed,
   recordAttempt,
   wordPriority
 } from "../assets/vocab-schedule.mjs";
@@ -154,6 +156,29 @@ test("10.1 a new set keeps synonym groups and confusable pairs whole, at most tw
     assert.ok(rootsWithin(plan.records, model.rootsByKey, VOCAB_CONFIG.set.maxSameRoot), `${level}: a root more than twice`);
     const tiers = own.map((record) => record.tier);
     assert.ok(Math.max(...tiers) - Math.min(...tiers) <= VOCAB_CONFIG.set.maxTierGap, `${level}: tiers ${tiers}`);
+  }
+});
+
+test("a set still fills up when a review word shares a root with its first unit; that word gives way unless it is hard", () => {
+  const level = "middle";
+  const model = library.model(level);
+  const wordOfStep = (step) => step.word ?? step.item?.word;
+  // "provide" (pro + vid) is in the first set, and the next one starts with the confusable pair review / preview (vid).
+  // Missing its second item leaves it a recently missed word; missing every item makes it a hard word.
+  for (const hard of [false, true]) {
+    const { vs, clock } = makeSystem();
+    let seen = 0;
+    learnSet(vs, clock, level, (step) => !(step.type === "item" && wordOfStep(step) === "provide" && (hard || (seen += 1) === 2)));
+    // A hard word joins a new set on the days of its spaced repeats; today's ran in the round itself.
+    if (hard) clock.t = at(1);
+    const provide = vs.state.words.provide;
+    assert.ok(hard ? hardPending(provide, clock.t) : recentlyMissed(provide.attempts) && !provide.hard, "provide is a guest candidate");
+    const plan = vs.planSet(level, clock.t);
+    assert.ok(["review", "preview"].every((id) => plan.members.includes(id)), `the next set starts with ${plan.members.slice(0, 2)}`);
+    assert.equal(plan.guests.includes("provide"), hard, hard ? "a hard word always joins" : "a missed word that would be a third vid word gives way");
+    assert.ok(plan.members.length + plan.guests.length >= VOCAB_CONFIG.set.min, `${plan.members.length} new words and ${plan.guests.length} guests`);
+    const others = plan.guests.filter((id) => !hardPending(vs.state.words[id], clock.t)).map((id) => model.byId.get(id));
+    assert.ok(rootsWithin([...plan.records, ...others], model.rootsByKey, VOCAB_CONFIG.set.maxSameRoot), "no root a third time but for a hard word");
   }
 });
 

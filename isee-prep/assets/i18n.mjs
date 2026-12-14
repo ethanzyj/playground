@@ -1,7 +1,7 @@
 // Language-aware text helpers. `getLanguage()` returns "both", "zh" or "en".
 
-import { UI_TEXT } from "./ui-text.mjs?v=20261213-1";
-import { escapeHtml } from "./rich-text.mjs?v=20261213-1";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140336";
+import { escapeHtml } from "./rich-text.mjs?v=202612140336";
 import {
   LEVEL_BY_ID,
   SECTION_BY_ID,
@@ -10,7 +10,7 @@ import {
   STRAND_BY_ID,
   GENRE_BY_ID,
   GLOSSARY_KINDS
-} from "./taxonomy.mjs?v=20261213-1";
+} from "./taxonomy.mjs?v=202612140336";
 
 export function createI18n(getLanguage) {
   // Plain text (attributes, textContent). "both" joins with " / ".

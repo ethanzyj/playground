@@ -8,7 +8,7 @@
 //  * the frequency tier is the word's tercile of everyday frequency (wordfreq Zipf) within the level.
 // DOM-free, so the unit tests can drive it with fixed clocks and seeds.
 
-import { createWordBank, firstPos, lower, singleWordSynonyms, TOKEN } from "./word-practice.mjs?v=20261213-1";
+import { createWordBank, firstPos, lower, singleWordSynonyms, TOKEN } from "./word-practice.mjs?v=202612140336";
 
 export const POLARITIES = ["+", "-", "0"];
 export const ABILITIES = ["C1", "C2", "C3", "C4", "C5", "C6"];
@@ -137,6 +137,21 @@ export function rootsWithin(records, rootsByKey, limit) {
   const counts = new Map();
   for (const record of records) {
     for (const key of new Set(rootKeys(record, rootsByKey))) {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (counts.get(key) > limit) return false;
+    }
+  }
+  return true;
+}
+
+// True when `added` can join `base` with none of its own real roots in more than `limit` of all the records. Roots
+// that `added` does not have are not counted, so an excess already in `base` does not shut out every other word.
+export function rootsFit(base, added, rootsByKey, limit) {
+  const keys = new Set(added.flatMap((record) => rootKeys(record, rootsByKey)));
+  const counts = new Map();
+  for (const record of [...base, ...added]) {
+    for (const key of new Set(rootKeys(record, rootsByKey))) {
+      if (!keys.has(key)) continue;
       counts.set(key, (counts.get(key) ?? 0) + 1);
       if (counts.get(key) > limit) return false;
     }

@@ -187,6 +187,7 @@ for (const id of [
   "mapCount", "topicMapTree", "themeToggle", "themeError", "storageWarning", "searchInput", "conceptMasteryFilter",
   "studyPanel", "problemsPanel", "glossaryPanel", "mapPanel", "studyTab", "problemsTab", "glossaryTab", "mapTab", "languageMode",
   "wordsPanel", "wordsTab", "wordPracticeRoot",
+  "vocabPanel", "vocabTab", "vocabSystemRoot",
   "accountHeading", "accountLanding", "accountLandingTitle", "accountLandingCopy", "accountIdentity", "accountSyncStatus", "accountMessage",
   "accountLoginMethods", "accountLoginMethod", "accountLoginMethodLabel", "accountPasswordForm", "accountUsername", "accountUsernameLabel",
   "accountPassword", "accountPasswordLabel", "accountPasswordSignIn", "accountForm", "accountEmail", "accountEmailLabel", "accountSendLink",
