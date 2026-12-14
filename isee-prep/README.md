@@ -36,8 +36,17 @@ every tab:
 - **Essay practice**, the **exam facts** card and the **official sample test
   links** follow the level too.
 
-Links can pick a level directly (`?level=lower|middle|upper`); links to a
-problem, term or concept switch to the level that contains it. `?view=quiz`
+The last dropdown option, **All Levels**, shows the three levels together
+(grades 5–12): every concept, term, vocabulary word, question-bank problem,
+essay prompt and official sample test link, with level chips marking where
+each item belongs. Timed practice and the Vocab System work on one level at a
+time (a test needs one level's pace, and the word sets and review boxes are
+kept per level), so under All Levels they show three buttons to pick the level
+to study.
+
+Links can pick a level directly (`?level=lower|middle|upper|all`); links to a
+problem, term or concept switch to the level that contains it (and stay on All
+Levels when that is selected). `?view=quiz`
 and the older `?view=problems` open the question bank; `?view=words` opens
 vocabulary drills inside Quiz.
 

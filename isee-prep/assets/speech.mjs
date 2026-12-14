@@ -4,8 +4,8 @@
 // Speaker buttons are plain markup (speakButtonHtml); one delegated click handler speaks them
 // (wireSpeakButtons), and they stay hidden unless the browser can play sound (the "can-speak" class).
 
-import { escapeHtml } from "./rich-text.mjs?v=202612140639";
-import { CLIP_REVISION, CLIP_SLUGS, CLIP_VOICE } from "./audio-clips.mjs?v=202612140639";
+import { escapeHtml } from "./rich-text.mjs?v=202612140700";
+import { CLIP_REVISION, CLIP_SLUGS, CLIP_VOICE } from "./audio-clips.mjs?v=202612140700";
 
 const CLIP_DIRECTORY = new URL(`audio/${CLIP_VOICE}/`, import.meta.url);
 

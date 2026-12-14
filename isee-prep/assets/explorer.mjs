@@ -1,6 +1,6 @@
 // Problem Explorer: filters, progress overview, paginated cards, answer checking.
 
-import { escapeHtml } from "./rich-text.mjs?v=202612140639";
+import { escapeHtml } from "./rich-text.mjs?v=202612140700";
 import {
   PROBLEM_PROGRESS_OPTIONS,
   summarizeProgress,
@@ -8,8 +8,9 @@ import {
   recordAttempt,
   clearAttempt,
   exportProgress
-} from "./progress.mjs?v=202612140639";
-import { PROBLEM_TYPES, DIFFICULTIES, PROBLEM_SECTIONS, SECTION_BY_ID } from "./taxonomy.mjs?v=202612140639";
+} from "./progress.mjs?v=202612140700";
+import { PROBLEM_TYPES, DIFFICULTIES, PROBLEM_SECTIONS, SECTION_BY_ID } from "./taxonomy.mjs?v=202612140700";
+import { ALL_LEVELS } from "./level-scope.mjs?v=202612140700";
 
 export const PAGE_SIZE = 12;
 
@@ -39,9 +40,9 @@ export function createExplorer(ctx) {
     return state.problemConcept === "current" ? state.activeConceptId : state.problemConcept;
   }
 
-  // The level is chosen once for the whole site (top bar), so the explorer only shows that level.
+  // The level is chosen once for the whole site (top bar), so the explorer only shows that level (or every level).
   function levelProblems() {
-    return problems.filter((problem) => problem.level === state.level);
+    return state.level === ALL_LEVELS ? problems : problems.filter((problem) => problem.level === state.level);
   }
 
   function filteredProblems() {

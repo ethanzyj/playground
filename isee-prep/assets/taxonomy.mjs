@@ -11,6 +11,10 @@ export const LEVELS = [
   { id: "upper", en: "Upper Level", zh: "高级", shortEn: "Upper", gradesEn: "applying to Grades 9–12", gradesZh: "申请 9–12 年级", questions: 160, totalMinutes: 160 }
 ];
 
+// The top-bar menu can also show all three levels at once. It is a viewing scope, not an exam level, so it is
+// kept out of LEVELS (which every problem, essay prompt and word belongs to one of).
+export const ALL_LEVEL = { id: "all", en: "All Levels", zh: "全部级别", shortEn: "All", gradesEn: "Grades 5–12", gradesZh: "5–12 年级" };
+
 export const SECTIONS = [
   { id: "verbal", code: "VR", en: "Verbal Reasoning", zh: "言语推理" },
   { id: "quantitative", code: "QR", en: "Quantitative Reasoning", zh: "数量推理" },
@@ -200,6 +204,7 @@ export const TAXONOMY_CONCEPTS = TOPIC_TAXONOMY.flatMap((topic) =>
 
 export const CONCEPT_TAXONOMY_BY_ID = new Map(TAXONOMY_CONCEPTS.map((entry) => [entry.id, entry]));
 export const LEVEL_BY_ID = new Map(LEVELS.map((entry) => [entry.id, entry]));
+export const SCOPE_BY_ID = new Map([...LEVELS, ALL_LEVEL].map((entry) => [entry.id, entry]));
 export const SECTION_BY_ID = new Map(SECTIONS.map((entry) => [entry.id, entry]));
 export const TYPE_BY_ID = new Map(PROBLEM_TYPES.map((entry) => [entry.id, entry]));
 export const DIFFICULTY_BY_ID = new Map(DIFFICULTIES.map((entry) => [entry.id, entry]));

@@ -4,8 +4,11 @@ import { TOPICS, PROBLEMS, GLOSSARY, allConcepts } from "../assets/data.mjs";
 import { LEVELS } from "../assets/taxonomy.mjs";
 import {
   DEFAULT_LEVEL,
+  ALL_LEVELS,
   isLevel,
+  isScope,
   normalizeLevel,
+  normalizeScope,
   conceptInLevel,
   termInLevel,
   nearestLevel,
@@ -79,4 +82,26 @@ test("a vocabulary word with alsoLevels appears at each of its levels and nowher
 test("scopes are cached and reject unknown levels", () => {
   assert.equal(scopeFor("upper"), scopeFor("upper"));
   assert.equal(scopeFor("nonsense").level, "middle");
+});
+
+test('"all" is a viewing scope, not an exam level', () => {
+  assert.equal(ALL_LEVELS, "all");
+  assert.ok(isScope("all") && isScope("lower") && !isScope("primary"));
+  assert.equal(normalizeScope("all"), "all");
+  assert.equal(normalizeScope("primary"), "middle");
+  assert.equal(nearestLevel(["lower"], "all"), "all", "a link keeps the site on All Levels");
+});
+
+test('the "all" scope is the union of the three levels', () => {
+  const all = scopeFor("all");
+  assert.equal(all.level, "all");
+  assert.equal(all.problems.length, PROBLEMS.length);
+  assert.equal(all.concepts.length, concepts.length);
+  assert.equal(all.glossary.length, GLOSSARY.length);
+  for (const level of LEVELS) {
+    const scope = scopeFor(level.id);
+    assert.ok(scope.problems.every((problem) => all.problems.includes(problem)));
+    assert.ok(scope.glossary.every((term) => all.glossary.includes(term)));
+    assert.ok(scope.concepts.every((concept) => all.conceptIds.has(concept.id)));
+  }
 });

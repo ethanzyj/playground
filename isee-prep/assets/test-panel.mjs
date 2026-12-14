@@ -1,7 +1,9 @@
 // Timed practice panel: setup, running test (wall-clock deadline), results.
 
-import { escapeHtml } from "./rich-text.mjs?v=202612140639";
-import { recordAttempt } from "./progress.mjs?v=202612140639";
+import { escapeHtml } from "./rich-text.mjs?v=202612140700";
+import { recordAttempt } from "./progress.mjs?v=202612140700";
+import { ALL_LEVELS } from "./level-scope.mjs?v=202612140700";
+import { levelPickerHtml } from "./level-picker.mjs?v=202612140700";
 import {
   TEST_PACE_SECONDS,
   TEST_COUNTS,
@@ -13,7 +15,7 @@ import {
   remainingMs,
   scoreSession,
   formatClock
-} from "./test-mode.mjs?v=202612140639";
+} from "./test-mode.mjs?v=202612140700";
 
 const SECTIONS = ["verbal", "quantitative", "reading", "mathematics", "mixed"];
 
@@ -91,6 +93,7 @@ export function createTestPanel(ctx) {
   }
 
   function start() {
+    if (state.level === ALL_LEVELS) return;
     normalizeSetup();
     const keys = buildTest({
       problems,
@@ -190,17 +193,20 @@ export function createTestPanel(ctx) {
       </form>`;
   }
 
+  // A timed test follows one level's real pace and question pool, so "All Levels" asks for a level first.
   function idleHtml() {
+    const needsLevel = state.level === ALL_LEVELS;
     return `
       <div class="test-mode-intro">
         <div>
           <h3>${uiPair("timedPractice")}</h3>
           <p>${uiPair("timedPracticeCopy")}</p>
         </div>
-        <button type="button" class="mastery" data-test-action="${setupOpen ? "cancel" : "setup"}">${uiHtml(setupOpen ? "testCancel" : "testChoose")}</button>
+        ${needsLevel ? "" : `<button type="button" class="mastery" data-test-action="${setupOpen ? "cancel" : "setup"}">${uiHtml(setupOpen ? "testCancel" : "testChoose")}</button>`}
       </div>
+      ${needsLevel ? levelPickerHtml(i18n, "pickLevelTimed") : ""}
       ${message ? `<p role="alert">${escapeHtml(message)}</p>` : ""}
-      ${setupOpen ? setupHtml() : ""}`;
+      ${setupOpen && !needsLevel ? setupHtml() : ""}`;
   }
 
   function questionsHtml(mode) {

@@ -1,8 +1,9 @@
 // Essay practice: original ISEE-style prompts, a 30-minute timer, an autosaving
 // writing area with a word count, and a self-check list. Essays are not scored.
 
-import { escapeHtml } from "./rich-text.mjs?v=202612140639";
-import { formatClock } from "./test-mode.mjs?v=202612140639";
+import { escapeHtml } from "./rich-text.mjs?v=202612140700";
+import { formatClock } from "./test-mode.mjs?v=202612140700";
+import { ALL_LEVELS } from "./level-scope.mjs?v=202612140700";
 
 const ESSAY_MINUTES = 30;
 const CHECKLIST = ["essayCheck1", "essayCheck2", "essayCheck3", "essayCheck4", "essayCheck5"];
@@ -35,8 +36,9 @@ export function createEssayPractice({ store, i18n, prompts, getLevel }) {
   function render(container) {
     stopTicker();
     if (!container) return;
-    // Prompts follow the site-wide level; drafts stay saved, so switching levels never loses writing.
-    const visible = prompts.filter((prompt) => prompt.level === getLevel());
+    // Prompts follow the site-wide level (all of them under "All Levels"); drafts stay saved, so switching levels never loses writing.
+    const showAll = getLevel() === ALL_LEVELS;
+    const visible = showAll ? prompts : prompts.filter((prompt) => prompt.level === getLevel());
     let selected = visible.find((prompt) => prompt.id === promptId);
     if (!selected && promptId) {
       promptId = null;
@@ -53,6 +55,7 @@ export function createEssayPractice({ store, i18n, prompts, getLevel }) {
       <ul class="essay-prompts">
         ${visible.map((prompt) => `
           <li class="essay-prompt ${prompt.id === promptId ? "active" : ""}">
+            ${showAll ? `<p class="essay-prompt-level"><span class="level-chip">${escapeHtml(i18n.levelShort(prompt.level))}</span></p>` : ""}
             <p class="essay-prompt-text">${textPair(escapeHtml(prompt.promptZh), escapeHtml(prompt.promptEn))}</p>
             <details>
               <summary>${uiHtml("essayIdeas")}</summary>

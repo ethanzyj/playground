@@ -1,25 +1,25 @@
-import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=202612140639";
-import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=202612140639";
-import { createStore } from "./store.mjs?v=202612140639";
-import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=202612140639";
-import { AccountPanel } from "./account.mjs?v=202612140639";
-import { attemptsFromSet } from "./cloud-mastery.mjs?v=202612140639";
-import { createI18n } from "./i18n.mjs?v=202612140639";
-import { UI_TEXT } from "./ui-text.mjs?v=202612140639";
-import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=202612140639";
-import { createProblemView } from "./problem-view.mjs?v=202612140639";
-import { createExplorer } from "./explorer.mjs?v=202612140639";
-import { createTestPanel } from "./test-panel.mjs?v=202612140639";
-import { createEssayPractice } from "./essay-practice.mjs?v=202612140639";
-import { createWordPractice } from "./word-practice-view.mjs?v=202612140639";
-import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=202612140639";
-import { createVocabSystemView } from "./vocab-system-view.mjs?v=202612140639";
-import { createVocabLibrary } from "./vocab-method.mjs?v=202612140639";
-import { createVocabSystem } from "./vocab-schedule.mjs?v=202612140639";
-import { VOCAB_NOTES } from "./content/vocab-notes.mjs?v=202612140639";
-import { ZIPF } from "./content/vocab-frequency.mjs?v=202612140639";
-import { ROOTS_BY_KEY } from "./content/word-roots.mjs?v=202612140639";
-import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=202612140639";
+import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=202612140700";
+import { LEVELS, LEVEL_BY_ID, ALL_LEVEL, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=202612140700";
+import { createStore } from "./store.mjs?v=202612140700";
+import { ALL_LEVELS, normalizeScope, isScope, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=202612140700";
+import { AccountPanel } from "./account.mjs?v=202612140700";
+import { attemptsFromSet } from "./cloud-mastery.mjs?v=202612140700";
+import { createI18n } from "./i18n.mjs?v=202612140700";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140700";
+import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=202612140700";
+import { createProblemView } from "./problem-view.mjs?v=202612140700";
+import { createExplorer } from "./explorer.mjs?v=202612140700";
+import { createTestPanel } from "./test-panel.mjs?v=202612140700";
+import { createEssayPractice } from "./essay-practice.mjs?v=202612140700";
+import { createWordPractice } from "./word-practice-view.mjs?v=202612140700";
+import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=202612140700";
+import { createVocabSystemView } from "./vocab-system-view.mjs?v=202612140700";
+import { createVocabLibrary } from "./vocab-method.mjs?v=202612140700";
+import { createVocabSystem } from "./vocab-schedule.mjs?v=202612140700";
+import { VOCAB_NOTES } from "./content/vocab-notes.mjs?v=202612140700";
+import { ZIPF } from "./content/vocab-frequency.mjs?v=202612140700";
+import { ROOTS_BY_KEY } from "./content/word-roots.mjs?v=202612140700";
+import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=202612140700";
 
 const LANGUAGES = ["both", "zh", "en"];
 const GLOSSARY_PAGE = 60;
@@ -69,7 +69,7 @@ const state = {
   search: "",
   conceptMastery: "all",
   problemConcept: "all",
-  level: normalizeLevel(store.readText("level")),
+  level: normalizeScope(store.readText("level")),
   section: "all",
   type: "all",
   difficulty: "all",
@@ -99,7 +99,7 @@ const scopedStore = {
 };
 
 const $ = (selector) => document.querySelector(selector);
-// Everything shown on every tab is limited to the level chosen in the top bar.
+// Everything shown on every tab is limited to the level chosen in the top bar ("all" shows all three levels).
 const scope = () => scopeFor(state.level);
 const i18n = createI18n(() => state.language);
 const { uiText, uiHtml, uiPair, textPair, plainTextPair } = i18n;
@@ -344,9 +344,18 @@ const OFFICIAL_LINKS = {
 };
 
 function renderOfficialPractice() {
-  $("#officialSample").href = OFFICIAL_LINKS.samples[state.level];
+  const everyLevel = state.level === ALL_LEVELS;
+  $("#officialSample").hidden = everyLevel;
+  $("#officialSampleAll").hidden = !everyLevel;
+  if (everyLevel) {
+    $("#officialSampleAll").innerHTML = `${uiHtml("officialSampleTests")}: ${LEVELS
+      .map((level) => `<a class="text-button" href="${OFFICIAL_LINKS.samples[level.id]}" target="_blank" rel="noopener">${escapeHtml(i18n.levelShort(level.id))}</a>`)
+      .join(" · ")}`;
+  } else {
+    $("#officialSample").href = OFFICIAL_LINKS.samples[state.level];
+  }
   const links = (items) => items
-    .filter(([id]) => id === state.level)
+    .filter(([id]) => everyLevel || id === state.level)
     .map(([id, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${escapeHtml(i18n.levelText(id))}</a></li>`)
     .join("");
   $("#officialPractice").innerHTML = `
@@ -368,6 +377,22 @@ function formatDuration(minutes) {
 }
 
 function renderExamFacts() {
+  if (state.level === ALL_LEVELS) {
+    const lines = LEVELS.map((entry) => {
+      const duration = formatDuration(entry.totalMinutes);
+      return `<span>${textPair(
+        escapeHtml(`${entry.zh}（${entry.gradesZh}）：${entry.questions} 题 + 作文，约 ${duration.zh}`),
+        escapeHtml(`${entry.shortEn} (${entry.gradesEn}): ${entry.questions} questions + essay, about ${duration.en}`)
+      )}</span>`;
+    });
+    $("#examFactsCard").innerHTML = `
+      <strong>${uiHtml("examFacts")}</strong>
+      <span class="hero-card-level">${textPair(escapeHtml(`${ALL_LEVEL.zh} · ${ALL_LEVEL.gradesZh}`), escapeHtml(`${ALL_LEVEL.en} · ${ALL_LEVEL.gradesEn}`))}</span>
+      ${lines.join("")}
+      <span>${uiPair("factNoPenalty")}</span>
+      <span>${uiPair("factNoCalculator")}</span>`;
+    return;
+  }
   const level = LEVEL_BY_ID.get(state.level);
   const duration = formatDuration(level.totalMinutes);
   $("#examFactsCard").innerHTML = `
@@ -380,9 +405,9 @@ function renderExamFacts() {
 
 function renderLevelControl() {
   const select = $("#levelSelect");
-  select.innerHTML = LEVELS.map((level) => `<option value="${level.id}">${escapeHtml(i18n.levelText(level.id))}</option>`).join("");
+  select.innerHTML = [...LEVELS, ALL_LEVEL].map((level) => `<option value="${level.id}">${escapeHtml(i18n.levelText(level.id))}</option>`).join("");
   select.value = state.level;
-  const level = LEVEL_BY_ID.get(state.level);
+  const level = state.level === ALL_LEVELS ? ALL_LEVEL : LEVEL_BY_ID.get(state.level);
   const locked = testPanel.running;
   select.disabled = locked;
   select.title = locked ? uiText("levelLockedTitle") : `${i18n.levelText(state.level)} · ${plainTextPair(level.gradesZh, level.gradesEn)}`;
@@ -725,7 +750,7 @@ function renderGlossary() {
   more.hidden = terms.length <= shown.length;
   more.textContent = `${uiText("showMore")} (${Math.min(GLOSSARY_PAGE, terms.length - shown.length)})`;
   $("#glossaryPractice").hidden = !terms.some((term) => term.kind === "vocab");
-  $("#glossarySource").hidden = state.level !== "middle";
+  $("#glossarySource").hidden = state.level !== "middle" && state.level !== ALL_LEVELS;
   wireGlossaryCards($("#glossaryList"));
   typesetMath($("#glossaryList"));
 }
@@ -905,9 +930,9 @@ function reconcileFilters() {
   state.problemPage = 0;
 }
 
-// Switches the whole site to another level (no render). A running timed test keeps its level.
+// Switches the whole site to another level, or to "all" (no render). A running timed test keeps its level.
 function applyLevel(next, { force = false } = {}) {
-  if (!isLevel(next) || next === state.level) return false;
+  if (!isScope(next) || next === state.level) return false;
   if (testPanel.running && !force) return false;
   state.level = next;
   store.writeText("level", next);
@@ -925,9 +950,9 @@ function applyDeepLink() {
   const viewName = params.get("view");
   const levelName = params.get("level");
   const levelForConcept = (id) => applyLevel(nearestLevel(conceptById.get(id).levels, state.level));
-  if (isLevel(levelName)) applyLevel(levelName);
+  if (isScope(levelName)) applyLevel(levelName);
   if (problem && problemById.has(problem)) {
-    applyLevel(problemById.get(problem).level);
+    applyLevel(nearestLevel([problemById.get(problem).level], state.level));
     explorer.openProblem(problem);
     state.activeView = "problems";
     render();
@@ -956,7 +981,7 @@ function applyDeepLink() {
   } else if (testPanel.running) {
     state.activeView = "problems";
     render();
-  } else if (isLevel(levelName)) {
+  } else if (isScope(levelName)) {
     render();
   }
 }
@@ -980,6 +1005,11 @@ function wireControls() {
   $("#levelSelect").addEventListener("change", (event) => {
     if (applyLevel(event.target.value)) render();
     else event.target.value = state.level;
+  });
+  // Features that need one level (timed practice, the Vocab System) offer these buttons under "All Levels".
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-pick-level]");
+    if (button && applyLevel(button.dataset.pickLevel)) render();
   });
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener("click", () => {

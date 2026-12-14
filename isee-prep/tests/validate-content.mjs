@@ -186,7 +186,7 @@ for (const id of [
   "glossaryMasteryFilter", "glossaryCount", "glossaryList", "glossaryMore", "glossaryPractice", "mapSearch", "mapExpandAll", "mapCollapseAll",
   "mapCount", "topicMapTree", "themeToggle", "themeError", "storageWarning", "searchInput", "conceptMasteryFilter",
   "studyPanel", "quizPanel", "glossaryPanel", "mapPanel", "studyTab", "quizTab", "glossaryTab", "mapTab", "languageMode",
-  "problemsPanel", "wordsPanel", "wordPracticeRoot", "officialSample",
+  "problemsPanel", "wordsPanel", "wordPracticeRoot", "officialSample", "officialSampleAll",
   "vocabPanel", "vocabTab", "vocabSystemRoot",
   "accountHeading", "accountLanding", "accountLandingTitle", "accountLandingCopy", "accountIdentity", "accountSyncStatus", "accountMessage",
   "accountLoginMethods", "accountLoginMethod", "accountLoginMethodLabel", "accountPasswordForm", "accountUsername", "accountUsernameLabel",

@@ -2,11 +2,13 @@
 // mixed-item reviews whose mistakes add follow-up steps, and a weekly report. The engine is vocab-schedule.mjs;
 // this view renders its plan and sessions and passes the student's answers back to it.
 
-import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140639";
-import { UI_TEXT } from "./ui-text.mjs?v=202612140639";
-import { ABILITIES, DAY_MS } from "./vocab-method.mjs?v=202612140639";
-import { ERROR_TYPES, STAGES, TEXT_CAP, abilityCounts, meetsThreshold } from "./vocab-schedule.mjs?v=202612140639";
-import { findForms } from "./word-practice.mjs?v=202612140639";
+import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140700";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140700";
+import { ABILITIES, DAY_MS } from "./vocab-method.mjs?v=202612140700";
+import { ERROR_TYPES, STAGES, TEXT_CAP, abilityCounts, meetsThreshold } from "./vocab-schedule.mjs?v=202612140700";
+import { findForms } from "./word-practice.mjs?v=202612140700";
+import { ALL_LEVELS } from "./level-scope.mjs?v=202612140700";
+import { levelPickerHtml } from "./level-picker.mjs?v=202612140700";
 
 const LETTERS = "ABCDE";
 const LEARNING = new Set(["learn", "relearn"]);
@@ -203,8 +205,22 @@ export function createVocabSystemView({ i18n, getLanguage, createSystem, getLeve
     return uiPair(today.examDays === 0 ? "vsExamToday" : "vsExamPassed");
   }
 
+  // The plan, sets and review boxes are kept per level, so "All Levels" asks which one to study.
+  function levelChoiceHtml() {
+    return `
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">${uiPair("vsEyebrow")}</p>
+          <h2 data-vs-focus tabindex="-1">${uiPair("vocabSystem")}</h2>
+        </div>
+      </div>
+      <p class="muted vs-intro">${uiPair("vsIntro")}</p>
+      ${levelPickerHtml(i18n, "pickLevelVocab")}`;
+  }
+
   function todayHtml() {
     const level = getLevel();
+    if (level === ALL_LEVELS) return levelChoiceHtml();
     const today = sys().today(level);
     const { tasks, totals } = today;
     const list = [
