@@ -1,17 +1,19 @@
-import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=20261116-3";
-import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=20261116-3";
-import { createStore } from "./store.mjs?v=20261116-3";
-import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=20261116-3";
-import { AccountPanel } from "./account.mjs?v=20261116-3";
-import { attemptsFromSet } from "./cloud-mastery.mjs?v=20261116-3";
-import { createI18n } from "./i18n.mjs?v=20261116-3";
-import { UI_TEXT } from "./ui-text.mjs?v=20261116-3";
-import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=20261116-3";
-import { createProblemView } from "./problem-view.mjs?v=20261116-3";
-import { createExplorer } from "./explorer.mjs?v=20261116-3";
-import { createTestPanel } from "./test-panel.mjs?v=20261116-3";
-import { createEssayPractice } from "./essay-practice.mjs?v=20261116-3";
-import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=20261116-3";
+import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=20261213-1";
+import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=20261213-1";
+import { createStore } from "./store.mjs?v=20261213-1";
+import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=20261213-1";
+import { AccountPanel } from "./account.mjs?v=20261213-1";
+import { attemptsFromSet } from "./cloud-mastery.mjs?v=20261213-1";
+import { createI18n } from "./i18n.mjs?v=20261213-1";
+import { UI_TEXT } from "./ui-text.mjs?v=20261213-1";
+import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=20261213-1";
+import { createProblemView } from "./problem-view.mjs?v=20261213-1";
+import { createExplorer } from "./explorer.mjs?v=20261213-1";
+import { createTestPanel } from "./test-panel.mjs?v=20261213-1";
+import { createEssayPractice } from "./essay-practice.mjs?v=20261213-1";
+import { createWordPractice } from "./word-practice-view.mjs?v=20261213-1";
+import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=20261213-1";
+import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=20261213-1";
 
 const LANGUAGES = ["both", "zh", "en"];
 const GLOSSARY_PAGE = 60;
@@ -95,6 +97,10 @@ const $ = (selector) => document.querySelector(selector);
 const scope = () => scopeFor(state.level);
 const i18n = createI18n(() => state.language);
 const { uiText, uiHtml, uiPair, textPair, plainTextPair } = i18n;
+
+// Speaker button that reads an English word aloud; hidden where the browser has no speech synthesis.
+wireSpeakButtons(document, createSpeaker(window));
+const speakButton = (word) => speakButtonHtml(word, (text) => plainTextPair(`${UI_TEXT.pronounce.zh} ${text}`, `${UI_TEXT.pronounce.en} ${text}`));
 
 // Inline helpers: plain content text -> safe HTML. English text is glossary-linked
 // with the kinds of terms that make sense for what is on screen (math terms in math
@@ -654,6 +660,11 @@ function renderStudyProgress() {
 
 // --- Glossary ------------------------------------------------------------------
 
+function wordLevelChips(term) {
+  const ids = LEVELS.map((level) => level.id).filter((id) => id === term.level || term.alsoLevels?.includes(id));
+  return ids.map((id) => `<span class="level-chip${ids.length > 1 && id === state.level ? " is-current" : ""}" data-level="${id}">${escapeHtml(i18n.levelShort(id))}</span>`).join("");
+}
+
 function glossaryCard(term) {
   const levelScope = scope();
   const termConcepts = term.conceptIds.map((id) => conceptById.get(id)).filter((concept) => concept && levelScope.conceptIds.has(concept.id));
@@ -663,8 +674,8 @@ function glossaryCard(term) {
   return `
     <article class="glossary-card" id="glossary-${slugifyTerm(term.en)}">
       <p class="glossary-category">${textPair(escapeHtml(term.categoryZh), escapeHtml(term.categoryEn))}
-        ${isVocab ? `<span class="level-chip" data-level="${term.level}">${escapeHtml(i18n.levelShort(term.level))}</span><span class="pos-chip">${escapeHtml(term.pos)}</span>` : ""}</p>
-      <h3>${textPair(escapeHtml(term.zh), escapeHtml(term.en))}</h3>
+        ${isVocab ? `${wordLevelChips(term)}<span class="pos-chip">${escapeHtml(term.pos)}</span>` : ""}</p>
+      <h3>${textPair(escapeHtml(term.zh), `${escapeHtml(term.en)}${speakButton(term.en)}`)}</h3>
       <p>${pairHtml(term.noteZh, term.noteEn, kindsForTerm(term))}</p>
       ${isVocab ? `
         <p class="glossary-example">${textPair(escapeHtml(term.exampleZh), `<em>${escapeHtml(term.exampleEn)}</em>`)}</p>
@@ -707,6 +718,8 @@ function renderGlossary() {
   const more = $("#glossaryMore");
   more.hidden = terms.length <= shown.length;
   more.textContent = `${uiText("showMore")} (${Math.min(GLOSSARY_PAGE, terms.length - shown.length)})`;
+  $("#glossaryPractice").hidden = !terms.some((term) => term.kind === "vocab");
+  $("#glossarySource").hidden = state.level !== "middle";
   wireGlossaryCards($("#glossaryList"));
   typesetMath($("#glossaryList"));
 }
@@ -714,15 +727,18 @@ function renderGlossary() {
 function wireGlossaryCards(container) {
   container.querySelectorAll("[data-glossary-mastery]").forEach((button) => {
     button.addEventListener("click", () => {
-      const name = button.dataset.glossaryMastery;
-      if (state.masteredGlossary.has(name)) state.masteredGlossary.delete(name);
-      else state.masteredGlossary.add(name);
-      persist("mastery");
+      toggleGlossaryMastery(button.dataset.glossaryMastery);
       renderGlossary();
-      renderStudyProgress();
     });
   });
   wireTooltips(container);
+}
+
+function toggleGlossaryMastery(name) {
+  if (state.masteredGlossary.has(name)) state.masteredGlossary.delete(name);
+  else state.masteredGlossary.add(name);
+  persist("mastery");
+  renderStudyProgress();
 }
 
 function populateGlossaryFilters() {
@@ -853,6 +869,8 @@ function setActiveView(view) {
   } else if (view === "glossary") {
     populateGlossaryFilters();
     renderGlossary();
+  } else if (view === "words") {
+    wordPractice.render($("#wordPracticeRoot"));
   } else if (view === "map") {
     renderTopicMap();
   } else {
@@ -917,7 +935,7 @@ function applyDeepLink() {
     state.activeConceptId = concept;
     state.activeView = "study";
     render();
-  } else if (["study", "problems", "glossary", "map"].includes(viewName)) {
+  } else if (["study", "problems", "glossary", "words", "map"].includes(viewName)) {
     state.activeView = viewName;
     render();
   } else if (testPanel.running) {
@@ -979,9 +997,16 @@ function wireControls() {
     state.glossaryLimit += GLOSSARY_PAGE;
     renderGlossary();
   });
+  $("#glossaryPractice").addEventListener("click", () => {
+    wordPractice.practice(filteredGlossary().filter((term) => term.kind === "vocab"));
+    setActiveView("words");
+  });
   $("#mapSearch").addEventListener("input", (event) => {
     state.mapSearch = event.target.value;
     renderTopicMap();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (state.activeView === "words") wordPractice.keydown(event);
   });
   $("#mapExpandAll").addEventListener("click", () => {
     state.mapCollapsed.clear();
@@ -1033,6 +1058,22 @@ const testPanel = createTestPanel({
 });
 
 const essayPractice = createEssayPractice({ store: scopedStore, i18n, prompts: ESSAY_PROMPTS, typesetMath, getLevel: () => state.level });
+
+const wordPractice = createWordPractice({
+  i18n,
+  view,
+  glossary: GLOSSARY,
+  getLevel: () => state.level,
+  getLevelTerms: () => scope().glossary.filter((term) => term.kind === "vocab"),
+  lookup: (word) => {
+    const term = glossaryByName.get(String(word).toLowerCase());
+    return term?.kind === "vocab" ? term : undefined;
+  },
+  deepLink,
+  speakButton,
+  isMastered: (name) => state.masteredGlossary.has(name),
+  toggleMastery: toggleGlossaryMastery
+});
 
 function render() {
   renderStaticInterface();

@@ -73,6 +73,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Character & Personality", categoryZh: "品格与性格",
+    alsoLevels: ["middle"],
     en: "courteous", zh: "有礼貌的；谦恭的", pos: "adj.",
     noteEn: "Polite and respectful in the way you treat other people.",
     noteZh: "待人有礼貌，懂得尊重别人。",
@@ -82,6 +83,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Character & Personality", categoryZh: "品格与性格",
+    alsoLevels: ["middle"],
     en: "thrifty", zh: "节俭的；精打细算的", pos: "adj.",
     noteEn: "Careful about spending money and not wasting things.",
     noteZh: "花钱谨慎，不浪费东西。",
@@ -136,6 +138,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "reluctant", zh: "不情愿的；勉强的", pos: "adj.",
     noteEn: "Unwilling or slow to do something because you do not really want to.",
     noteZh: "因为内心不想做，所以不愿意或迟迟不肯去做。",
@@ -145,6 +148,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "anxious", zh: "焦虑的；担忧的", pos: "adj.",
     noteEn: "Worried or nervous about something that might happen.",
     noteZh: "对可能发生的事感到担心或紧张。",
@@ -271,6 +275,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "hesitate", zh: "犹豫；迟疑", pos: "v.",
     noteEn: "To pause before doing or saying something because you feel unsure or nervous.",
     noteZh: "因为拿不准或紧张，在做某事或开口之前停顿、犹豫。",
@@ -307,6 +312,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "tremble", zh: "颤抖；发抖", pos: "v.",
     noteEn: "To shake slightly because you are afraid, cold, nervous or excited.",
     noteZh: "因为害怕、寒冷、紧张或激动而微微发抖。",
@@ -352,6 +358,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "transform", zh: "改变；使变形；转变", pos: "v.",
     noteEn: "To change something completely in form, appearance or character.",
     noteZh: "使在形态、外观或性质上彻底改变。",
@@ -370,6 +377,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "linger", zh: "逗留；徘徊；久久不散", pos: "v.",
     noteEn: "To stay somewhere longer than expected, as if you do not want to leave, or to last a long time.",
     noteZh: "比预期停留更久，仿佛不愿离开；也指气味、声音等久久不散。",
@@ -406,6 +414,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "announce", zh: "宣布；宣告；通知", pos: "v.",
     noteEn: "To tell people something important in a public or official way.",
     noteZh: "公开或正式地告诉大家重要的事情。",
@@ -424,6 +433,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "persuade", zh: "说服；劝说", pos: "v.",
     noteEn: "To get someone to do or believe something by giving good reasons or by asking in a friendly way.",
     noteZh: "通过讲道理或友好地请求，使别人去做某事或相信某事。",
@@ -433,6 +443,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "ponder", zh: "沉思；仔细考虑", pos: "v.",
     noteEn: "To think about something carefully and for a long time before deciding.",
     noteZh: "在作决定之前，认真而长时间地思考。",
@@ -451,6 +462,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "conclude", zh: "断定；得出结论；结束", pos: "v.",
     noteEn: "To decide that something is true after thinking about the facts. It can also mean to bring something to an end.",
     noteZh: "根据事实思考后断定某事属实；也可表示结束、完结。",
@@ -460,6 +472,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "exaggerate", zh: "夸大；夸张", pos: "v.",
     noteEn: "To make something seem bigger, better or worse than it really is.",
     noteZh: "把事情说得比实际更大、更好或更糟。",
@@ -568,6 +581,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "authority", zh: "权力；权威；当局", pos: "n.",
     noteEn: "The power or right to give orders and make decisions. It can also mean a person or group in charge, or an expert.",
     noteZh: "发号施令、作出决定的权力；也指掌权的人或机构，或某领域的权威专家。",
@@ -604,6 +618,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "pioneer", zh: "先驱；开拓者；拓荒者", pos: "n./v.",
     noteEn: "One of the first people to explore a new place or to develop a new idea or method. As a verb, it means to be the first to do something.",
     noteZh: "最早探索新地方、或最早开创新想法、新方法的人之一；作动词指率先做某事。",
@@ -640,6 +655,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "poverty", zh: "贫穷；贫困", pos: "n.",
     noteEn: "The condition of being very poor, without enough money for basic needs such as food and housing.",
     noteZh: "非常贫穷、没有足够的钱满足食物、住房等基本需求的状态。",
@@ -649,6 +665,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "prosper", zh: "繁荣；兴旺；成功", pos: "v.",
     noteEn: "To grow, succeed and become healthy or rich, especially because conditions are good.",
     noteZh: "兴旺发达、取得成功，变得健康或富足，尤指因为条件有利。",
@@ -694,6 +711,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "miniature", zh: "微型的；小型的；缩小的", pos: "adj.",
     noteEn: "Much smaller than usual; a tiny copy of something larger.",
     noteZh: "比一般的小得多；是较大物体的小型复制品。",
@@ -703,6 +721,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "scarce", zh: "稀少的；缺乏的", pos: "adj.",
     noteEn: "Hard to find because there is not enough of it.",
     noteZh: "数量不足，因而很难找到；稀缺。",
@@ -730,6 +749,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "numerous", zh: "众多的；许多的", pos: "adj.",
     noteEn: "Large in number; used for things you can count.",
     noteZh: "数量很大，指可数的事物很多。",
@@ -766,6 +786,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "majority", zh: "大多数；多数", pos: "n.",
     noteEn: "More than half of a group; the larger part of something.",
     noteZh: "一个群体中超过一半的部分；较大的那部分。",
@@ -802,6 +823,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "habitat", zh: "栖息地；生活环境", pos: "n.",
     noteEn: "The natural place where an animal or plant normally lives and grows.",
     noteZh: "动物或植物通常生活、生长的自然环境。",
@@ -856,6 +878,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "adapt", zh: "适应；调整", pos: "v.",
     noteEn: "To change your behavior or body so that you can live well in a new situation or place.",
     noteZh: "改变行为或身体特征，以便在新的情况或环境中很好地生活。",
@@ -874,6 +897,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "erupt", zh: "喷发；爆发", pos: "v.",
     noteEn: "To burst out suddenly and with force, like a volcano that throws out hot rock and ash. It can also describe sudden noise or feeling, as when a crowd erupts in cheers.",
     noteZh: "突然猛烈地爆发，如火山喷出炽热的岩石和火山灰；也可指声音或情绪突然迸发，如观众爆发出欢呼声。",
@@ -901,6 +925,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "conserve", zh: "节约；保护；保存", pos: "v.",
     noteEn: "To use something carefully so that it is not wasted, or to protect it from being lost or harmed.",
     noteZh: "谨慎使用以免浪费，或加以保护使其不受损失或伤害。",
@@ -910,6 +935,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "barren", zh: "荒芜的；贫瘠的；不毛的", pos: "adj.",
     noteEn: "Too dry or poor to grow plants; empty and without life.",
     noteZh: "土地太干旱或贫瘠，长不出植物；荒凉、没有生机。",
@@ -937,6 +963,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "extinct", zh: "灭绝的；绝种的", pos: "adj.",
     noteEn: "No longer living anywhere in the world, because all of its kind have died.",
     noteZh: "整个物种都已死亡，世界上不再有活着的个体；灭绝的。",
@@ -955,6 +982,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "genuine", zh: "真正的；真诚的；非伪造的", pos: "adj.",
     noteEn: "Real and not fake or copied. It can also mean honest and sincere, as in a genuine smile.",
     noteZh: "真实的，不是假冒或仿制的；也指真诚的，如“真诚的微笑”。",
@@ -1000,6 +1028,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "ordinary", zh: "普通的；平常的", pos: "adj.",
     noteEn: "Normal and usual; not special or unusual in any way.",
     noteZh: "正常、平常；没有任何特别之处。",
@@ -1009,6 +1038,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "peculiar", zh: "奇怪的；古怪的；特有的", pos: "adj.",
     noteEn: "Strange or unusual in a way that may be a little worrying. It can also mean belonging only to one person, place or thing.",
     noteZh: "奇怪、不寻常，有时让人有点不安；也指某人、某地或某物所特有的。",
@@ -1045,6 +1075,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "remote", zh: "偏远的；遥远的；渺茫的", pos: "adj.",
     noteEn: "Far away from towns or other people; distant and hard to reach. It can also mean very small, as in a remote chance.",
     noteZh: "远离城镇或人群，偏僻、难以到达；也可指微小的，如“渺茫的机会”。",
@@ -1189,6 +1220,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "lower", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "compromise", zh: "妥协；折中；让步", pos: "n./v.",
     noteEn: "An agreement in which each side gives up something it wanted so that both can be partly satisfied. As a verb, it means to make such an agreement.",
     noteZh: "双方各自放弃一部分要求、从而都得到部分满足的协议；作动词指妥协、折中。",
