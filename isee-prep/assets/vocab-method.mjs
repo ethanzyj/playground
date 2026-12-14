@@ -8,7 +8,7 @@
 //  * the frequency tier is the word's tercile of everyday frequency (wordfreq Zipf) within the level.
 // DOM-free, so the unit tests can drive it with fixed clocks and seeds.
 
-import { createWordBank, firstPos, lower, singleWordSynonyms, TOKEN } from "./word-practice.mjs?v=202612140336";
+import { createWordBank, firstPos, lower, singleWordSynonyms, TOKEN } from "./word-practice.mjs?v=202612140639";
 
 export const POLARITIES = ["+", "-", "0"];
 export const ABILITIES = ["C1", "C2", "C3", "C4", "C5", "C6"];

@@ -26,9 +26,10 @@ every tab:
 
 - **Study Guide**: only the concepts tested at that level (Lower has no
   quantitative comparisons, for example), with progress counts for that level.
-- **Problem Explorer** and **Timed practice**: only that level's problems, at
-  that level's official pace. The dropdown is locked while a timed test runs.
-- **Glossary**, **Word Practice** and **Topic Map**: the shared math and reading
+- **Quiz**: opens the selected level's question bank, with timed practice at
+  that level's pace. Switch to vocabulary drills or open the level's official
+  sample test from the same tab. The dropdown is locked while a timed test runs.
+- **Glossary** and **Topic Map**: the shared math and reading
   terms plus that level's vocabulary words.
 - **Vocab System**: that level's vocabulary words and its own sets, reviews and
   report. Switching the level ends a round in progress.
@@ -36,12 +37,14 @@ every tab:
   links** follow the level too.
 
 Links can pick a level directly (`?level=lower|middle|upper`); links to a
-problem, term or concept switch to the level that contains it.
+problem, term or concept switch to the level that contains it. `?view=quiz`
+and the older `?view=problems` open the question bank; `?view=words` opens
+vocabulary drills inside Quiz.
 
 ## Where the problems come from
 
-Real ISEE test forms are **secure and are never released** by the test owner
-(Enrollment Management Association, formerly ERB), so past ISEE exams from the
+Real ISEE test forms are **secure and are never released** by the test owner,
+so past ISEE exams from the
 last ten years do not exist publicly and are not included here. Instead:
 
 - All problems, passages, essay prompts, vocabulary and study notes were written
@@ -55,10 +58,9 @@ last ten years do not exist publicly and are not included here. Instead:
   written for this site, and an independent review pass checked the entries.
   Words from that list that already existed as math or reading/writing terms
   (such as *equation* or *antagonist*) keep their existing entries.
-- The site links to the official free resources (sample tests, "What to
-  Expect" guides, preparation pages) from the **Official practice** block on the
-  Problem Explorer tab. Use those for the closest-to-real experience; they are
-  copyrighted, so they are linked, not copied.
+- **Quiz** links directly to the official online sample test for the selected
+  level. The question bank also links to the official guides and preparation
+  page. These materials stay on the publisher's site, not in the local bank.
 - Difficulty labels, level emphasis and pacing advice are study aids, not
   official statements.
 
@@ -73,13 +75,13 @@ questions of one real test.
 | Area | Content |
 | --- | --- |
 | **Study Guide** | Exam overview and strategy, then one lesson per topic: Verbal Reasoning, Quantitative Reasoning, Reading Comprehension, Mathematics Achievement and the Essay. Each concept has key points, formulas, steps, a worked example and a self-check list, in English and Chinese. |
-| **Problem Explorer** | Original multiple-choice practice: synonyms, sentence completions, quantitative word problems, quantitative comparisons (Middle/Upper), reading passages with questions, and Mathematics Achievement. Filter by section, type, difficulty, concept, answer status and review list. Every problem has a bilingual explanation. |
+| **Quiz: Question bank** | Original multiple-choice practice: synonyms, sentence completions, quantitative word problems, quantitative comparisons (Middle/Upper), reading passages with questions, and Mathematics Achievement. Filter by section, type, difficulty, concept, answer status and review list. Every problem has a bilingual explanation. |
 | **Timed practice** | A test mode that uses the real ISEE pace for the chosen section (or a short mixed set). The deadline is wall-clock based, survives reloads, submits at zero, then shows a score, a breakdown by concept and the full explanations. Wrong answers are added to the review list. |
 | **Essay practice** | Age-appropriate essay prompts for each level with a 30-minute writing timer, word count and autosaved drafts. The real essay is unscored and sent to schools, so there is no automatic grading. |
 | **Glossary** | Math terms, vocabulary by level (A–Z, with part of speech, example sentence and synonyms; a word taught at more than one level shows every level chip) and literary terms, searchable and filterable. Every English headword has a speaker button that plays a recorded pronunciation in a warm, natural voice (see "Pronunciation recordings" below); a word without a recording, or a browser that cannot play it, uses the browser's built-in speech synthesis instead (the button is hidden when neither is available). Terms are linked inside lessons and explanations with hover/tap tooltips. |
-| **Word Practice** | Vocabulary drills built from the glossary entries for the chosen level, in the two question types of ISEE Verbal Reasoning: synonyms (pick the word closest in meaning) and sentence completion (the entry's example with the word blanked out). There are no antonym drills, because the ISEE has no antonym questions. Choose a question type, a theme, "not mastered yet" or all words, and 5, 10 or 20 questions. A pointer click answers at once, the keyboard selects and Enter checks (1–4 also answer), and "I don't know" reveals the answer. After each answer you see the word card (meaning, example, synonyms) and can mark the word mastered; the results page lists the words to review and can replay just the missed ones. The synonym question word and the word card have a speaker button, so you can hear the word without giving the answer away. |
 | **Vocab System** | A daily vocabulary plan that follows an ISEE vocabulary methodology: the level's words are learnt in fixed sets of about 25 through five stages, reviewed on a spaced schedule, practised in a short daily check and repeated when they turn out hard, with a weekly report. See [Vocab System](#vocab-system) below. |
 | **Topic Map** | An overview of every topic, concept and linked vocabulary. |
+| **Quiz: Vocabulary drills** | Practise synonyms and sentence completion using the selected level's glossary. Choose a question type, theme, word pool and 5, 10 or 20 questions. Each answer reveals a word card with pronunciation and a mastery control. Replay missed words from the results page. |
 | **Progress** | Mark concepts and vocabulary as mastered; tag each problem as "need help understanding", "need a starting point" or "have an approach"; answer history with accuracy by section; a Review collection (wrong answers are added automatically); and a JSON progress export (all levels). |
 
 Other details: dark mode, an English/中文/bilingual switch, deep links
@@ -266,9 +268,9 @@ assets/
   cloud-progress.mjs     versioned sync of problem marks
   cloud-mastery.mjs      sync of mastery, review collection and answers
   vendor/supabase.mjs    bundled supabase-js (licenses in THIRD_PARTY_LICENSES.txt)
-  explorer.mjs           Problem Explorer filters, cards, answer checking
+  explorer.mjs           Quiz question bank filters, cards, answer checking
   word-practice.mjs      vocabulary drill generator (synonym, sentence completion); DOM-free
-  word-practice-view.mjs Word Practice screens (settings, questions, results)
+  word-practice-view.mjs Quiz vocabulary drill screens (settings, questions, results)
   vocab-method.mjs       Vocab System settings, the word model, synonym groups and units; DOM-free
   vocab-items.mjs        Vocab System question types (T1–T8), grading and quiz ordering; DOM-free
   vocab-schedule.mjs     Vocab System sets, stages, review boxes, daily check and report; DOM-free
@@ -315,7 +317,7 @@ node tests/check-content-file.mjs assets/content/problems-reading-1.mjs
 Vocabulary entries (`kind: "vocab"`) carry a part of speech, an example that
 uses the word, and up to six synonyms. A word that is also taught at another
 level lists it in `alsoLevels` (for example `alsoLevels: ["middle"]` on a Lower
-word). The Word Practice drills read the entries directly: the example sentence
+word). The vocabulary drills in Quiz read the entries directly: the example sentence
 becomes the fill-in question, and `synonyms` supply the synonym answers and
 distractors. An opposite named in a note (`Opposite: careless.`, or
 `Opposite: peaceful or gentle.` for two) is never asked about, since the ISEE has

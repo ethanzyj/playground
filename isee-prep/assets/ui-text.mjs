@@ -16,7 +16,13 @@ export const UI_TEXT = {
   guideSections: { en: "Guide sections", zh: "指南栏目" },
   topicNavigation: { en: "Topic navigation", zh: "知识点导航" },
   studyGuide: { en: "Study Guide", zh: "学习指南" },
-  problemExplorer: { en: "Problem Explorer", zh: "题库" },
+  quiz: { en: "Quiz", zh: "小测验" },
+  quizMode: { en: "Quiz mode", zh: "练习模式" },
+  questionBank: { en: "Question bank", zh: "题库" },
+  quizIntro: {
+    en: "Practise here with original ISEE-style questions, or try the official sample test for your level.",
+    zh: "用本站原创的 ISEE 模拟题练习，或前往官方平台体验当前级别的样题。"
+  },
   glossary: { en: "Glossary", zh: "词汇表" },
   topicMap: { en: "Topic Map", zh: "知识图谱" },
   darkTheme: { en: "Dark theme", zh: "深色主题" },
@@ -64,7 +70,7 @@ export const UI_TEXT = {
     en: "Concept tags overlap, so a problem can appear under several concepts. Do not add the counts across concepts.",
     zh: "知识点标签会重叠，同一道题可能出现在多个知识点下，请勿把各知识点的数量相加。"
   },
-  viewAllInExplorer: { en: "View all in Problem Explorer →", zh: "在题库中查看全部 →" },
+  viewAllInExplorer: { en: "View all in Quiz →", zh: "在小测验中查看全部 →" },
   viewAllInGlossary: { en: "View all in Glossary →", zh: "在词汇表中查看全部 →" },
   noPracticeForConcept: { en: "No multiple-choice practice is linked to this concept yet.", zh: "此知识点暂时没有关联的选择题练习。" },
   noPracticeEssay: { en: "The essay is not multiple choice. Use the essay practice above.", zh: "作文不是选择题，请使用上方的作文练习。" },
@@ -237,7 +243,6 @@ export const UI_TEXT = {
     zh: "中级词汇的选词参考了公开的 ISEE Middle Level 词汇表；这里的所有释义、例句、近义词和中文翻译均为本站原创。"
   },
   glossarySourceLink: { en: "Source list: Piqosity ↗", zh: "词表来源：Piqosity ↗" },
-  wordPractice: { en: "Word Practice", zh: "词汇练习" },
   glossaryPractice: { en: "Practise these words →", zh: "练习这些词 →" },
   wpEyebrow: { en: "Vocabulary drills", zh: "词汇训练" },
   wpIntro: {
