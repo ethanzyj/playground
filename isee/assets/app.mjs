@@ -1,19 +1,25 @@
-import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=20261213-1";
-import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=20261213-1";
-import { createStore } from "./store.mjs?v=20261213-1";
-import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=20261213-1";
-import { AccountPanel } from "./account.mjs?v=20261213-1";
-import { attemptsFromSet } from "./cloud-mastery.mjs?v=20261213-1";
-import { createI18n } from "./i18n.mjs?v=20261213-1";
-import { UI_TEXT } from "./ui-text.mjs?v=20261213-1";
-import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=20261213-1";
-import { createProblemView } from "./problem-view.mjs?v=20261213-1";
-import { createExplorer } from "./explorer.mjs?v=20261213-1";
-import { createTestPanel } from "./test-panel.mjs?v=20261213-1";
-import { createEssayPractice } from "./essay-practice.mjs?v=20261213-1";
-import { createWordPractice } from "./word-practice-view.mjs?v=20261213-1";
-import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=20261213-1";
-import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=20261213-1";
+import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=202612140336";
+import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=202612140336";
+import { createStore } from "./store.mjs?v=202612140336";
+import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=202612140336";
+import { AccountPanel } from "./account.mjs?v=202612140336";
+import { attemptsFromSet } from "./cloud-mastery.mjs?v=202612140336";
+import { createI18n } from "./i18n.mjs?v=202612140336";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140336";
+import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=202612140336";
+import { createProblemView } from "./problem-view.mjs?v=202612140336";
+import { createExplorer } from "./explorer.mjs?v=202612140336";
+import { createTestPanel } from "./test-panel.mjs?v=202612140336";
+import { createEssayPractice } from "./essay-practice.mjs?v=202612140336";
+import { createWordPractice } from "./word-practice-view.mjs?v=202612140336";
+import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=202612140336";
+import { createVocabSystemView } from "./vocab-system-view.mjs?v=202612140336";
+import { createVocabLibrary } from "./vocab-method.mjs?v=202612140336";
+import { createVocabSystem } from "./vocab-schedule.mjs?v=202612140336";
+import { VOCAB_NOTES } from "./content/vocab-notes.mjs?v=202612140336";
+import { ZIPF } from "./content/vocab-frequency.mjs?v=202612140336";
+import { ROOTS_BY_KEY } from "./content/word-roots.mjs?v=202612140336";
+import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=202612140336";
 
 const LANGUAGES = ["both", "zh", "en"];
 const GLOSSARY_PAGE = 60;
@@ -871,6 +877,8 @@ function setActiveView(view) {
     renderGlossary();
   } else if (view === "words") {
     wordPractice.render($("#wordPracticeRoot"));
+  } else if (view === "vocab") {
+    vocabSystem.render($("#vocabSystemRoot"));
   } else if (view === "map") {
     renderTopicMap();
   } else {
@@ -935,7 +943,7 @@ function applyDeepLink() {
     state.activeConceptId = concept;
     state.activeView = "study";
     render();
-  } else if (["study", "problems", "glossary", "words", "map"].includes(viewName)) {
+  } else if (["study", "problems", "glossary", "words", "vocab", "map"].includes(viewName)) {
     state.activeView = viewName;
     render();
   } else if (testPanel.running) {
@@ -1007,6 +1015,7 @@ function wireControls() {
   });
   document.addEventListener("keydown", (event) => {
     if (state.activeView === "words") wordPractice.keydown(event);
+    else if (state.activeView === "vocab") vocabSystem.keydown(event);
   });
   $("#mapExpandAll").addEventListener("click", () => {
     state.mapCollapsed.clear();
@@ -1075,6 +1084,26 @@ const wordPractice = createWordPractice({
   toggleMastery: toggleGlossaryMastery
 });
 
+// The Vocab System keeps its plan and progress per account in this browser; its word model is built on first use.
+const vocabSystem = createVocabSystemView({
+  i18n,
+  getLanguage: () => state.language,
+  getLevel: () => state.level,
+  speakButton,
+  deepLink,
+  createSystem: () => createVocabSystem({
+    library: createVocabLibrary({
+      glossary: GLOSSARY,
+      termsForLevel: (level) => scopeFor(level).glossary.filter((term) => term.kind === "vocab"),
+      notes: VOCAB_NOTES,
+      zipf: ZIPF,
+      rootsByKey: ROOTS_BY_KEY,
+      levels: LEVELS.map((level) => level.id)
+    }),
+    store: scopedStore
+  })
+});
+
 function render() {
   renderStaticInterface();
   populateGlossaryFilters();
@@ -1107,6 +1136,7 @@ account = new AccountPanel({
       if (!sessionRestored && !window.location.search) state.activeView = "problems";
     }
     sessionRestored = true;
+    vocabSystem.reload();
     render();
   }
 });

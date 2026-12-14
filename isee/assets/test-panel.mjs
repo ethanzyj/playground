@@ -1,7 +1,7 @@
 // Timed practice panel: setup, running test (wall-clock deadline), results.
 
-import { escapeHtml } from "./rich-text.mjs?v=20261213-1";
-import { recordAttempt } from "./progress.mjs?v=20261213-1";
+import { escapeHtml } from "./rich-text.mjs?v=202612140336";
+import { recordAttempt } from "./progress.mjs?v=202612140336";
 import {
   TEST_PACE_SECONDS,
   TEST_COUNTS,
@@ -13,7 +13,7 @@ import {
   remainingMs,
   scoreSession,
   formatClock
-} from "./test-mode.mjs?v=20261213-1";
+} from "./test-mode.mjs?v=202612140336";
 
 const SECTIONS = ["verbal", "quantitative", "reading", "mathematics", "mixed"];
 

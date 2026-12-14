@@ -20,7 +20,7 @@
         console.error("Unable to read the saved theme.", error);
       }
     </script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261213-1" />
+    <link rel="stylesheet" href="assets/styles.css?v=202612140336" />
     <script>
       window.MathJax = {
         tex: {
@@ -155,6 +155,9 @@
           <button id="wordsTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="wordsPanel" data-view="words" data-i18n="wordPractice">
             Word Practice <span>词汇练习</span>
           </button>
+          <button id="vocabTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="vocabPanel" data-view="vocab" data-i18n="vocabSystem">
+            Vocab System <span>词汇系统</span>
+          </button>
           <button id="mapTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" data-view="map" data-i18n="topicMap">
             Topic Map <span>知识图谱</span>
           </button>
@@ -285,6 +288,10 @@
           <div id="wordPracticeRoot"></div>
         </section>
 
+        <section id="vocabPanel" class="vocab-system-panel view-panel" role="tabpanel" aria-labelledby="vocabTab" hidden>
+          <div id="vocabSystemRoot"></div>
+        </section>
+
         <section id="mapPanel" class="topic-map view-panel" role="tabpanel" aria-labelledby="mapTab" hidden>
           <div class="section-heading">
             <div>
@@ -306,6 +313,6 @@
       </section>
     </main>
 
-    <script type="module" src="assets/app.mjs?v=20261213-1"></script>
+    <script type="module" src="assets/app.mjs?v=202612140336"></script>
   </body>
 </html>

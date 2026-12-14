@@ -2,7 +2,7 @@
 // which concepts, problems and glossary terms belong to a level and which level a link
 // should switch to, so every tab applies the same rule.
 
-import { LEVELS, DEFAULT_LEVEL } from "./taxonomy.mjs?v=20261213-1";
+import { LEVELS, DEFAULT_LEVEL } from "./taxonomy.mjs?v=202612140336";
 
 export { DEFAULT_LEVEL };
 

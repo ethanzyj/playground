@@ -1,7 +1,7 @@
 // Reading Comprehension study-guide topic, assembled from two concept files.
 
-import { CONCEPTS as CORE_CONCEPTS } from "./concepts-reading-a.mjs?v=20261213-1";
-import { CONCEPTS as CRAFT_CONCEPTS } from "./concepts-reading-b.mjs?v=20261213-1";
+import { CONCEPTS as CORE_CONCEPTS } from "./concepts-reading-a.mjs?v=202612140336";
+import { CONCEPTS as CRAFT_CONCEPTS } from "./concepts-reading-b.mjs?v=202612140336";
 
 export const TOPIC = {
   id: "reading-comprehension",

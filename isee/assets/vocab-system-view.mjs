@@ -2,11 +2,11 @@
 // mixed-item reviews whose mistakes add follow-up steps, and a weekly report. The engine is vocab-schedule.mjs;
 // this view renders its plan and sessions and passes the student's answers back to it.
 
-import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=20261213-1";
-import { UI_TEXT } from "./ui-text.mjs?v=20261213-1";
-import { ABILITIES, DAY_MS } from "./vocab-method.mjs?v=20261213-1";
-import { ERROR_TYPES, STAGES, TEXT_CAP, abilityCounts, meetsThreshold } from "./vocab-schedule.mjs?v=20261213-1";
-import { findForms } from "./word-practice.mjs?v=20261213-1";
+import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140336";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140336";
+import { ABILITIES, DAY_MS } from "./vocab-method.mjs?v=202612140336";
+import { ERROR_TYPES, STAGES, TEXT_CAP, abilityCounts, meetsThreshold } from "./vocab-schedule.mjs?v=202612140336";
+import { findForms } from "./word-practice.mjs?v=202612140336";
 
 const LETTERS = "ABCDE";
 const LEARNING = new Set(["learn", "relearn"]);

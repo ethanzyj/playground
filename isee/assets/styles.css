@@ -3723,3 +3723,765 @@ body[data-auth-gate="open"] .account-actions {
   margin-left: auto;
   font-size: 0.8rem;
 }
+
+/* Vocab System */
+.vocab-system {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.vocab-system [data-vs-focus]:focus {
+  outline: none;
+}
+
+.vocab-system mark {
+  padding: 0 0.15em;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+  font-weight: 800;
+}
+
+.vs-intro {
+  margin: 0;
+  max-width: 52rem;
+  line-height: 1.6;
+}
+
+.vs-notice {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 0.75rem;
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.vs-exam {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.vs-exam label {
+  font-weight: 700;
+}
+
+.vs-exam input {
+  width: auto;
+  padding: 0.45rem 0.7rem;
+}
+
+.vs-exam .bilingual-pair,
+.vs-task-body h3 .bilingual-pair,
+.vs-details > summary .bilingual-pair {
+  display: inline-grid;
+  vertical-align: top;
+}
+
+.vs-status {
+  margin: 0;
+  color: var(--success-strong);
+  font-weight: 700;
+}
+
+/* Today's tasks */
+.vs-tasks {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.vs-task.is-blocked {
+  border-left-color: var(--line);
+  background: color-mix(in srgb, var(--panel) 80%, var(--bg));
+}
+
+.vs-task.is-blocked h3 {
+  color: var(--muted);
+}
+
+.vs-task > button {
+  flex: 0 0 auto;
+}
+
+.vs-task-body {
+  display: grid;
+  flex: 1 1 22rem;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.vs-task-body h3,
+.vs-task-body p {
+  margin: 0;
+}
+
+.vs-task-body h3 {
+  font-size: 1.05rem;
+}
+
+.vs-task-body p {
+  line-height: 1.55;
+}
+
+.vs-task-meta {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.vs-task-note {
+  padding-left: 0.6rem;
+  border-left: 3px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.vs-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.15rem 0 0;
+}
+
+.vs-words .synonym-chip {
+  margin: 0;
+}
+
+.vs-more {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.vs-waiting {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--line);
+  border-radius: 1rem;
+}
+
+.vs-waiting h3,
+.vs-waiting p {
+  margin: 0;
+}
+
+.vs-waiting h3 {
+  font-size: 1rem;
+}
+
+.vs-waiting ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-waiting li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+/* The weekly report and how the system works */
+.vs-details {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.vs-details > summary {
+  padding: 0.85rem 1.15rem;
+  color: var(--accent);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vs-details-body {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0 1.15rem 1.15rem;
+}
+
+.vs-details-body h4 {
+  margin: 0.6rem 0 0;
+  font-size: 0.98rem;
+}
+
+.vs-details-body p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.vs-stat {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--panel) 88%, var(--bg));
+}
+
+.vs-details-body .vs-stat h4 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.vs-details-body .vs-stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.vs-table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.vs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.vs-table th,
+.vs-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.vs-table thead th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+
+.vs-table tbody th {
+  font-weight: 600;
+}
+
+.vs-table tr.is-current {
+  background: var(--accent-soft);
+}
+
+.vs-bar {
+  display: inline-block;
+  width: 4.5rem;
+  height: 0.45rem;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+  vertical-align: middle;
+}
+
+.vs-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.vs-mark {
+  font-weight: 900;
+}
+
+.vs-mark.is-ok {
+  color: var(--success-strong);
+}
+
+.vs-mark.is-no {
+  color: var(--danger);
+}
+
+.vs-box-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-box-counts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.vs-count {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.vs-how-stages {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.55;
+}
+
+.vs-how-stages strong {
+  display: block;
+}
+
+.vs-reset {
+  margin: 0;
+}
+
+.vs-reset .text-button {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: start;
+}
+
+/* A stacked bilingual label on a filled button: the Chinese line keeps the button's text colour. */
+.vocab-system .check-answer .bilingual-pair > [lang="zh"] {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* Polarity (connotation) chips: + positive, − negative, 0 neutral */
+.vs-pol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.65rem 0.1rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+
+.vs-pol .bilingual-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35rem;
+}
+
+.vs-pol .bilingual-pair > [lang="zh"] {
+  color: inherit;
+}
+
+.vs-pol-sign {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.vs-pol.plus {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--line));
+  background: var(--success-soft);
+  color: var(--success-strong);
+}
+
+.vs-pol.plus .vs-pol-sign {
+  background: var(--success);
+  color: var(--panel);
+}
+
+.vs-pol.minus {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.vs-pol.minus .vs-pol-sign {
+  background: var(--danger);
+  color: var(--panel);
+}
+
+.vs-pol.zero {
+  color: var(--muted);
+}
+
+.vs-pol.zero .vs-pol-sign {
+  background: var(--line);
+  color: var(--text);
+}
+
+/* The word card (stage L1, and the follow-up card after a mistake) */
+.vs-card {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.vs-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.vs-fact {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.25rem 1rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.vs-fact dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vs-fact dd {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.vs-fact.is-focus {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vs-fact.is-focus dt {
+  color: var(--accent);
+}
+
+.vs-zh {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+.vs-example-zh {
+  display: block;
+  margin: 0.15rem 0 0;
+}
+
+.vs-confusables,
+.vs-parts,
+.vs-glosses {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-confusables li,
+.vs-parts li,
+.vs-glosses li {
+  line-height: 1.6;
+}
+
+.vs-confusables strong,
+.vs-glosses a {
+  font-weight: 800;
+}
+
+.vs-parts .pos-chip {
+  margin: 0 0.2rem;
+}
+
+.vs-kin {
+  display: block;
+  font-size: 0.85rem;
+}
+
+/* A session step */
+.vs-progress .text-button {
+  margin-left: auto;
+}
+
+.vs-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-stages li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vs-stages li.is-done {
+  border-color: color-mix(in srgb, var(--success) 50%, var(--line));
+  color: var(--success-strong);
+}
+
+.vs-stages li.is-done::before {
+  content: "✓ ";
+  content: "✓ " / "";
+}
+
+.vs-stages li.is-current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--panel);
+}
+
+.vs-step .eyebrow,
+.vs-summary .eyebrow {
+  margin: 0;
+}
+
+.vs-reason {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0.3rem 0.6rem 0.6rem 0.3rem;
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.vs-reveal {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--panel) 88%, var(--bg));
+}
+
+.vs-reveal p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vs-polarity-choices {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.vs-polarity-choices .choice {
+  align-items: center;
+}
+
+.vs-sentences {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.vs-feedback-note {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.vs-write {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.vs-write:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vs-keys {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* A bar that empties over a question's time limit */
+.vs-timer {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.vs-timer > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  animation-name: vs-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes vs-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* The end of a round */
+.vs-summary {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.vs-summary h2,
+.vs-summary h3,
+.vs-summary p {
+  margin: 0;
+}
+
+.vs-summary h3 {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.vs-verdict {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 0.85rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.vs-verdict.is-good {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.vs-verdict.is-mixed {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vs-verdict.is-bad {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.vs-summary-stat {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.vs-error-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-error-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line));
+  border-radius: 999px;
+  background: var(--danger-soft);
+  font-size: 0.88rem;
+}
+
+.vs-error-list .vs-count {
+  color: var(--danger);
+}
+
+.vs-missed {
+  line-height: 1.9;
+}
+
+.vs-missed a {
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .vs-fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-task > button {
+    width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .vs-keys {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-timer > span {
+    animation-timing-function: steps(5, end);
+  }
+}

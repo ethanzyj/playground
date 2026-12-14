@@ -428,8 +428,8 @@ export const UI_TEXT = {
     zh: "每天从上往下完成任务：先重学和重做错题，再做到期的复习，然后学新词组、做每日抽查和难词重复。只有上面的任务都完成、且最近未稳定的词组少于三组时，才能开始新词组。"
   },
   vsHowSets: {
-    en: "Sets are made once and never change. Words of one synonym group stay together, and confusable words share a set where possible; a set has at most two words with the same root. Review words from earlier sets are mixed in, but they never count toward the result. Tier 1 is the most common third of the level’s words by everyday frequency; tier 3 is the rarest.",
-    zh: "词组一经生成就不再改变。同一同义词组的词放在一起，易混词尽量分在同一组；每组中同一词根的词最多两个。之前词组的复习词会混入，但不计入成绩。第 1 档是本级别中日常使用频率最高的三分之一词，第 3 档最少见。"
+    en: "Once started, a set never changes. Words of one synonym group stay together, and confusable words share a set where possible; a set has at most two words with the same root, though a hard word due for a repeat joins even so. Review words from earlier sets are mixed in, but they never count toward the result. Tier 1 is the most common third of the level’s words by everyday frequency; tier 3 is the rarest.",
+    zh: "词组一旦开始学习就不再改变。同一同义词组的词放在一起，易混词尽量分在同一组；每组中同一词根的词最多两个，但到期需要重复的难词照样加入。之前词组的复习词会混入，但不计入成绩。第 1 档是本级别中日常使用频率最高的三分之一词，第 3 档最少见。"
   },
   vsStagesHeading: { en: "Stages of a new set", zh: "新词组的学习阶段" },
   vsStageL0: { en: "Pre-check", zh: "预筛" },

@@ -11,9 +11,9 @@
 // The state is one JSON object in the given store (this browser only). The clock and the random seed can be
 // fixed, so the tests replay weeks of study in milliseconds.
 
-import { ABILITIES, addDays, DAY_MS, dayKey, dayNumber, fnv1a, rootsWithin, VOCAB_CONFIG } from "./vocab-method.mjs?v=20261213-1";
-import { buildItem, difficultyOf, gradeItem, orderItems, rootSpelling } from "./vocab-items.mjs?v=20261213-1";
-import { seededRng, shuffle } from "./word-practice.mjs?v=20261213-1";
+import { ABILITIES, addDays, DAY_MS, dayKey, dayNumber, fnv1a, rootsFit, VOCAB_CONFIG } from "./vocab-method.mjs?v=202612140336";
+import { buildItem, difficultyOf, gradeItem, orderItems, rootSpelling } from "./vocab-items.mjs?v=202612140336";
+import { seededRng, shuffle } from "./word-practice.mjs?v=202612140336";
 
 export const STATE_VERSION = 1;
 // Errors that say the word is not known yet (section 7); E6 (sentence logic) and E7 (time) are not.
@@ -416,7 +416,7 @@ export function createVocabSystem({ library, store = null, storageKey = "vocab-s
   // --- Sets (section 3) ---------------------------------------------------------------------
 
   // Words that join a new set for another look: hard words with a repeat due (always), then up to 15% recently
-  // missed and 25% due words, by priority, never more than two per root.
+  // missed and 25% due words, by priority, none of them bringing a root to a third word.
   function pickGuests(level, time) {
     const ids = studiedIds(level);
     const order = priorityOrder(time);
@@ -427,8 +427,9 @@ export function createVocabSystem({ library, store = null, storageKey = "vocab-s
       for (const id of candidates.sort(order)) {
         if (added >= cap || chosen.length >= guestCaps.total) break;
         if (chosen.includes(id)) continue;
-        const records = [...chosen, id].map((other) => recordFor(other, level)).filter(Boolean);
-        if (!rootsWithin(records, rootsByKey, config.set.maxSameRoot)) continue;
+        const record = recordFor(id, level);
+        const others = chosen.map((other) => recordFor(other, level)).filter(Boolean);
+        if (!record || !rootsFit(others, [record], rootsByKey, config.set.maxSameRoot)) continue;
         chosen.push(id);
         added += 1;
       }
@@ -440,20 +441,26 @@ export function createVocabSystem({ library, store = null, storageKey = "vocab-s
 
   // The next set of a level, not yet saved (the Today panel shows it; starting it saves it). It starts from the
   // first unit not yet studied and adds whole units, those holding a confusable partner of a member first, while
-  // the tiers stay within one of each other and no root appears more than twice. A set still short of 20 words is
-  // topped up from the level below; at the very end of the word list a smaller set is accepted.
+  // the tiers stay within one of each other and no unit brings a root to a third word. A set still short of 20
+  // words is topped up from the level below; at the very end of the word list a smaller set is accepted.
   function planSet(level, time = now()) {
     const levelModel = model(level);
     const taken = new Set();
     const fresh = (unit) => unit.members.filter((record) => !wordOf(record.id)?.set && !taken.has(record.id));
     const seedUnit = levelModel.units.find((unit) => fresh(unit).length);
     if (!seedUnit) return null;
-    const guests = pickGuests(level, time);
-    for (const id of guests) taken.add(id);
-    const guestRecords = guests.map((id) => recordFor(id, level)).filter(Boolean);
     const { rootsByKey } = levelModel;
     const limit = config.set.maxSameRoot;
-    const guestRootsOk = rootsWithin(guestRecords, rootsByKey, limit);
+    // The first unit is taken whole. A guest that would bring one of its roots to a third word gives up its place,
+    // unless it is a hard word: those always join (sections 3.2 and 3.3).
+    const seedRecords = fresh(seedUnit);
+    const guestRecords = [];
+    for (const id of pickGuests(level, time)) {
+      const record = recordFor(id, level);
+      if (record && (hardPending(wordOf(id), time) || rootsFit([...seedRecords, ...guestRecords], [record], rootsByKey, limit))) guestRecords.push(record);
+    }
+    const guests = guestRecords.map((record) => record.id);
+    for (const id of guests) taken.add(id);
     const target = Math.max(1, config.set.size - guests.length);
     const max = Math.max(target, config.set.max - guests.length);
     const min = Math.max(1, config.set.min - guests.length);
@@ -461,12 +468,11 @@ export function createVocabSystem({ library, store = null, storageKey = "vocab-s
     const levels = {};
     const accepts = (records, sameLevel) => {
       if (!records.length || members.length + records.length > max) return false;
-      const together = [...members, ...records];
       if (sameLevel) {
-        const tiers = together.map((record) => record.tier);
+        const tiers = [...members, ...records].map((record) => record.tier);
         if (Math.max(...tiers) - Math.min(...tiers) > config.set.maxTierGap) return false;
       }
-      return rootsWithin(guestRootsOk ? [...together, ...guestRecords] : together, rootsByKey, limit);
+      return rootsFit([...members, ...guestRecords], records, rootsByKey, limit);
     };
     const take = (records, fromLevel) => {
       for (const record of records) {
@@ -475,7 +481,7 @@ export function createVocabSystem({ library, store = null, storageKey = "vocab-s
         if (fromLevel !== level) levels[record.id] = fromLevel;
       }
     };
-    take(fresh(seedUnit), level);
+    take(seedRecords, level);
     while (members.length < target) {
       const partners = new Set(members.flatMap((record) => record.conf));
       const low = Math.min(...members.map((record) => record.tier));

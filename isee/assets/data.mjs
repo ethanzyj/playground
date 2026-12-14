@@ -7,59 +7,59 @@ import {
   PROBLEM_SECTIONS,
   QC_CHOICES,
   QC_CHOICES_ZH
-} from "./taxonomy.mjs?v=20261213-1";
+} from "./taxonomy.mjs?v=202612140336";
 
-import { TOPIC as OVERVIEW_TOPIC } from "./content/topics-overview.mjs?v=20261213-1";
-import { TOPIC as VERBAL_TOPIC } from "./content/topics-verbal.mjs?v=20261213-1";
-import { TOPIC as READING_TOPIC } from "./content/topics-reading.mjs?v=20261213-1";
-import { TOPIC as QUANTITATIVE_TOPIC } from "./content/topics-quantitative.mjs?v=20261213-1";
-import { TOPIC as NUMBERS_TOPIC } from "./content/topics-numbers.mjs?v=20261213-1";
-import { TOPIC as ALGEBRA_TOPIC } from "./content/topics-algebra.mjs?v=20261213-1";
-import { TOPIC as GEOMETRY_TOPIC } from "./content/topics-geometry.mjs?v=20261213-1";
-import { TOPIC as MEASUREMENT_TOPIC } from "./content/topics-measurement.mjs?v=20261213-1";
-import { TOPIC as DATA_TOPIC } from "./content/topics-data.mjs?v=20261213-1";
-import { TOPIC as ESSAY_TOPIC } from "./content/topics-essay.mjs?v=20261213-1";
+import { TOPIC as OVERVIEW_TOPIC } from "./content/topics-overview.mjs?v=202612140336";
+import { TOPIC as VERBAL_TOPIC } from "./content/topics-verbal.mjs?v=202612140336";
+import { TOPIC as READING_TOPIC } from "./content/topics-reading.mjs?v=202612140336";
+import { TOPIC as QUANTITATIVE_TOPIC } from "./content/topics-quantitative.mjs?v=202612140336";
+import { TOPIC as NUMBERS_TOPIC } from "./content/topics-numbers.mjs?v=202612140336";
+import { TOPIC as ALGEBRA_TOPIC } from "./content/topics-algebra.mjs?v=202612140336";
+import { TOPIC as GEOMETRY_TOPIC } from "./content/topics-geometry.mjs?v=202612140336";
+import { TOPIC as MEASUREMENT_TOPIC } from "./content/topics-measurement.mjs?v=202612140336";
+import { TOPIC as DATA_TOPIC } from "./content/topics-data.mjs?v=202612140336";
+import { TOPIC as ESSAY_TOPIC } from "./content/topics-essay.mjs?v=202612140336";
 
-import { GLOSSARY_ENTRIES as MATH_TERMS } from "./content/glossary-math.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as LITERARY_TERMS } from "./content/glossary-literary.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as LOWER_VOCABULARY } from "./content/glossary-vocab-lower.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_VOCABULARY } from "./content/glossary-vocab-middle.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as UPPER_VOCABULARY } from "./content/glossary-vocab-upper.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_01 } from "./content/glossary-vocab-middle-list-01.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_02 } from "./content/glossary-vocab-middle-list-02.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_03 } from "./content/glossary-vocab-middle-list-03.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_04 } from "./content/glossary-vocab-middle-list-04.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_05 } from "./content/glossary-vocab-middle-list-05.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_06 } from "./content/glossary-vocab-middle-list-06.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_07 } from "./content/glossary-vocab-middle-list-07.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_08 } from "./content/glossary-vocab-middle-list-08.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_09 } from "./content/glossary-vocab-middle-list-09.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_11 } from "./content/glossary-vocab-middle-list-11.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_12 } from "./content/glossary-vocab-middle-list-12.mjs?v=20261213-1";
-import { GLOSSARY_ENTRIES as MIDDLE_LIST_13 } from "./content/glossary-vocab-middle-list-13.mjs?v=20261213-1";
+import { GLOSSARY_ENTRIES as MATH_TERMS } from "./content/glossary-math.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as LITERARY_TERMS } from "./content/glossary-literary.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as LOWER_VOCABULARY } from "./content/glossary-vocab-lower.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_VOCABULARY } from "./content/glossary-vocab-middle.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as UPPER_VOCABULARY } from "./content/glossary-vocab-upper.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_01 } from "./content/glossary-vocab-middle-list-01.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_02 } from "./content/glossary-vocab-middle-list-02.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_03 } from "./content/glossary-vocab-middle-list-03.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_04 } from "./content/glossary-vocab-middle-list-04.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_05 } from "./content/glossary-vocab-middle-list-05.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_06 } from "./content/glossary-vocab-middle-list-06.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_07 } from "./content/glossary-vocab-middle-list-07.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_08 } from "./content/glossary-vocab-middle-list-08.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_09 } from "./content/glossary-vocab-middle-list-09.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_11 } from "./content/glossary-vocab-middle-list-11.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_12 } from "./content/glossary-vocab-middle-list-12.mjs?v=202612140336";
+import { GLOSSARY_ENTRIES as MIDDLE_LIST_13 } from "./content/glossary-vocab-middle-list-13.mjs?v=202612140336";
 
-import { ESSAY_PROMPTS as ESSAY_PROMPT_LIST } from "./content/essay-prompts.mjs?v=20261213-1";
+import { ESSAY_PROMPTS as ESSAY_PROMPT_LIST } from "./content/essay-prompts.mjs?v=202612140336";
 
-import { PROBLEMS as SYNONYM_LOWER_PROBLEMS } from "./content/problems-verbal-synonyms-lower.mjs?v=20261213-1";
-import { PROBLEMS as SYNONYM_MIDDLE_PROBLEMS } from "./content/problems-verbal-synonyms-middle.mjs?v=20261213-1";
-import { PROBLEMS as SYNONYM_UPPER_PROBLEMS } from "./content/problems-verbal-synonyms-upper.mjs?v=20261213-1";
-import { PROBLEMS as SENTENCE_PROBLEMS } from "./content/problems-verbal-sentence.mjs?v=20261213-1";
-import { PROBLEMS as WORD_PROBLEMS } from "./content/problems-quantitative-word.mjs?v=20261213-1";
-import { PROBLEMS as COMPARISON_PROBLEMS } from "./content/problems-quantitative-comparison.mjs?v=20261213-1";
-import { PROBLEMS as NUMBERS_ALGEBRA_PROBLEMS } from "./content/problems-mathematics-numbers-algebra.mjs?v=20261213-1";
-import { PROBLEMS as GEOMETRY_DATA_LOWER_PROBLEMS } from "./content/problems-mathematics-geometry-data-lower.mjs?v=20261213-1";
-import { PROBLEMS as GEOMETRY_DATA_MIDDLE_PROBLEMS } from "./content/problems-mathematics-geometry-data-middle.mjs?v=20261213-1";
-import { PROBLEMS as GEOMETRY_DATA_UPPER_PROBLEMS } from "./content/problems-mathematics-geometry-data-upper.mjs?v=20261213-1";
-import { PASSAGES as READING_PASSAGES_1, PROBLEMS as READING_PROBLEMS_1 } from "./content/problems-reading-1.mjs?v=20261213-1";
-import { PASSAGES as READING_PASSAGES_2, PROBLEMS as READING_PROBLEMS_2 } from "./content/problems-reading-2.mjs?v=20261213-1";
-import { PROBLEMS as SYNONYM_MIDDLE_2_PROBLEMS } from "./content/problems-verbal-synonyms-middle-2.mjs?v=20261213-1";
-import { PROBLEMS as SENTENCE_MIDDLE_2_PROBLEMS } from "./content/problems-verbal-sentence-middle-2.mjs?v=20261213-1";
-import { PROBLEMS as WORD_MIDDLE_2_PROBLEMS } from "./content/problems-quantitative-word-middle-2.mjs?v=20261213-1";
-import { PROBLEMS as COMPARISON_MIDDLE_2_PROBLEMS } from "./content/problems-quantitative-comparison-middle-2.mjs?v=20261213-1";
-import { PROBLEMS as NUMBERS_ALGEBRA_MIDDLE_2_PROBLEMS } from "./content/problems-mathematics-numbers-algebra-middle-2.mjs?v=20261213-1";
-import { PROBLEMS as GEOMETRY_DATA_MIDDLE_2_PROBLEMS } from "./content/problems-mathematics-geometry-data-middle-2.mjs?v=20261213-1";
-import { PASSAGES as READING_PASSAGES_3, PROBLEMS as READING_PROBLEMS_3 } from "./content/problems-reading-middle-3.mjs?v=20261213-1";
-import { PASSAGES as READING_PASSAGES_4, PROBLEMS as READING_PROBLEMS_4 } from "./content/problems-reading-middle-4.mjs?v=20261213-1";
+import { PROBLEMS as SYNONYM_LOWER_PROBLEMS } from "./content/problems-verbal-synonyms-lower.mjs?v=202612140336";
+import { PROBLEMS as SYNONYM_MIDDLE_PROBLEMS } from "./content/problems-verbal-synonyms-middle.mjs?v=202612140336";
+import { PROBLEMS as SYNONYM_UPPER_PROBLEMS } from "./content/problems-verbal-synonyms-upper.mjs?v=202612140336";
+import { PROBLEMS as SENTENCE_PROBLEMS } from "./content/problems-verbal-sentence.mjs?v=202612140336";
+import { PROBLEMS as WORD_PROBLEMS } from "./content/problems-quantitative-word.mjs?v=202612140336";
+import { PROBLEMS as COMPARISON_PROBLEMS } from "./content/problems-quantitative-comparison.mjs?v=202612140336";
+import { PROBLEMS as NUMBERS_ALGEBRA_PROBLEMS } from "./content/problems-mathematics-numbers-algebra.mjs?v=202612140336";
+import { PROBLEMS as GEOMETRY_DATA_LOWER_PROBLEMS } from "./content/problems-mathematics-geometry-data-lower.mjs?v=202612140336";
+import { PROBLEMS as GEOMETRY_DATA_MIDDLE_PROBLEMS } from "./content/problems-mathematics-geometry-data-middle.mjs?v=202612140336";
+import { PROBLEMS as GEOMETRY_DATA_UPPER_PROBLEMS } from "./content/problems-mathematics-geometry-data-upper.mjs?v=202612140336";
+import { PASSAGES as READING_PASSAGES_1, PROBLEMS as READING_PROBLEMS_1 } from "./content/problems-reading-1.mjs?v=202612140336";
+import { PASSAGES as READING_PASSAGES_2, PROBLEMS as READING_PROBLEMS_2 } from "./content/problems-reading-2.mjs?v=202612140336";
+import { PROBLEMS as SYNONYM_MIDDLE_2_PROBLEMS } from "./content/problems-verbal-synonyms-middle-2.mjs?v=202612140336";
+import { PROBLEMS as SENTENCE_MIDDLE_2_PROBLEMS } from "./content/problems-verbal-sentence-middle-2.mjs?v=202612140336";
+import { PROBLEMS as WORD_MIDDLE_2_PROBLEMS } from "./content/problems-quantitative-word-middle-2.mjs?v=202612140336";
+import { PROBLEMS as COMPARISON_MIDDLE_2_PROBLEMS } from "./content/problems-quantitative-comparison-middle-2.mjs?v=202612140336";
+import { PROBLEMS as NUMBERS_ALGEBRA_MIDDLE_2_PROBLEMS } from "./content/problems-mathematics-numbers-algebra-middle-2.mjs?v=202612140336";
+import { PROBLEMS as GEOMETRY_DATA_MIDDLE_2_PROBLEMS } from "./content/problems-mathematics-geometry-data-middle-2.mjs?v=202612140336";
+import { PASSAGES as READING_PASSAGES_3, PROBLEMS as READING_PROBLEMS_3 } from "./content/problems-reading-middle-3.mjs?v=202612140336";
+import { PASSAGES as READING_PASSAGES_4, PROBLEMS as READING_PROBLEMS_4 } from "./content/problems-reading-middle-4.mjs?v=202612140336";
 
 export { LEVELS };
 
