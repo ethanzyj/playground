@@ -1498,7 +1498,27 @@ html:not(.can-speak) .speak-button {
   outline-offset: 2px;
 }
 
-.explorer-heading h2 {
+.quiz-header h2,
+.quiz-header p {
+  margin: 0 0 0.75rem;
+}
+
+.quiz-actions,
+.quiz-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.quiz-modes button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.explorer-heading h3 {
+  margin: 0;
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   letter-spacing: -0.025em;
 }
@@ -1510,7 +1530,7 @@ html:not(.can-speak) .speak-button {
   gap: 0.25rem 0.55rem;
 }
 
-.explorer-heading h2 [lang="zh"] {
+.explorer-heading h3 [lang="zh"] {
   font-size: 0.7em;
   font-weight: 500;
 }

@@ -1,7 +1,7 @@
 // Word practice screen: choose what to practise, answer one question at a time with
 // instant feedback, then see the words to review. Questions come from word-practice.mjs.
 
-import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140336";
+import { escapeHtml, withBlanks, slugifyTerm } from "./rich-text.mjs?v=202612140639";
 import {
   QUESTION_TYPES,
   createWordBank,
@@ -9,7 +9,7 @@ import {
   buildSession,
   summarizeEligibility,
   findForms
-} from "./word-practice.mjs?v=202612140336";
+} from "./word-practice.mjs?v=202612140639";
 
 const TYPE_LABEL = { synonym: "wpTypeSynonym", sentence: "wpTypeSentence" };
 const INSTRUCTION = { synonym: "wpInstructionSynonym", sentence: "wpInstructionSentence" };
@@ -90,8 +90,7 @@ export function createWordPractice({ i18n, view, glossary, getLevelTerms, getLev
     return `
       <div class="section-heading">
         <div>
-          <p class="eyebrow">${uiPair("wpEyebrow")}</p>
-          <h2>${uiPair("wordPractice")}</h2>
+          <h3>${uiPair("wpEyebrow")}</h3>
           <p class="result-count">${chosen.length} ${uiHtml("wpWordsInSet")}</p>
         </div>
       </div>

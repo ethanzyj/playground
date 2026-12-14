@@ -1,25 +1,25 @@
-import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=202612140336";
-import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=202612140336";
-import { createStore } from "./store.mjs?v=202612140336";
-import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=202612140336";
-import { AccountPanel } from "./account.mjs?v=202612140336";
-import { attemptsFromSet } from "./cloud-mastery.mjs?v=202612140336";
-import { createI18n } from "./i18n.mjs?v=202612140336";
-import { UI_TEXT } from "./ui-text.mjs?v=202612140336";
-import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=202612140336";
-import { createProblemView } from "./problem-view.mjs?v=202612140336";
-import { createExplorer } from "./explorer.mjs?v=202612140336";
-import { createTestPanel } from "./test-panel.mjs?v=202612140336";
-import { createEssayPractice } from "./essay-practice.mjs?v=202612140336";
-import { createWordPractice } from "./word-practice-view.mjs?v=202612140336";
-import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=202612140336";
-import { createVocabSystemView } from "./vocab-system-view.mjs?v=202612140336";
-import { createVocabLibrary } from "./vocab-method.mjs?v=202612140336";
-import { createVocabSystem } from "./vocab-schedule.mjs?v=202612140336";
-import { VOCAB_NOTES } from "./content/vocab-notes.mjs?v=202612140336";
-import { ZIPF } from "./content/vocab-frequency.mjs?v=202612140336";
-import { ROOTS_BY_KEY } from "./content/word-roots.mjs?v=202612140336";
-import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=202612140336";
+import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "./data.mjs?v=202612140639";
+import { LEVELS, LEVEL_BY_ID, SECTION_BY_ID, GLOSSARY_KINDS } from "./taxonomy.mjs?v=202612140639";
+import { createStore } from "./store.mjs?v=202612140639";
+import { normalizeLevel, isLevel, nearestLevel, createLevelScopes } from "./level-scope.mjs?v=202612140639";
+import { AccountPanel } from "./account.mjs?v=202612140639";
+import { attemptsFromSet } from "./cloud-mastery.mjs?v=202612140639";
+import { createI18n } from "./i18n.mjs?v=202612140639";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140639";
+import { escapeHtml, createGlossaryLinker, slugifyTerm } from "./rich-text.mjs?v=202612140639";
+import { createProblemView } from "./problem-view.mjs?v=202612140639";
+import { createExplorer } from "./explorer.mjs?v=202612140639";
+import { createTestPanel } from "./test-panel.mjs?v=202612140639";
+import { createEssayPractice } from "./essay-practice.mjs?v=202612140639";
+import { createWordPractice } from "./word-practice-view.mjs?v=202612140639";
+import { createSpeaker, speakButtonHtml, wireSpeakButtons } from "./speech.mjs?v=202612140639";
+import { createVocabSystemView } from "./vocab-system-view.mjs?v=202612140639";
+import { createVocabLibrary } from "./vocab-method.mjs?v=202612140639";
+import { createVocabSystem } from "./vocab-schedule.mjs?v=202612140639";
+import { VOCAB_NOTES } from "./content/vocab-notes.mjs?v=202612140639";
+import { ZIPF } from "./content/vocab-frequency.mjs?v=202612140639";
+import { ROOTS_BY_KEY } from "./content/word-roots.mjs?v=202612140639";
+import { sanitizeAttempts, sanitizeProgress, sanitizeIdList, summarizeProgress, answerState } from "./progress.mjs?v=202612140639";
 
 const LANGUAGES = ["both", "zh", "en"];
 const GLOSSARY_PAGE = 60;
@@ -213,7 +213,7 @@ function typesetMath(target) {
   if (!element || !window.MathJax?.startup?.promise) return;
   window.MathJax.startup.promise
     .then(() => {
-      if (element.closest(".view-panel")?.hidden) return undefined;
+      if (element.closest(".view-panel[hidden]")) return undefined;
       window.MathJax.typesetClear?.([element]);
       return window.MathJax.typesetPromise([element]);
     })
@@ -330,11 +330,11 @@ function renderThemeControl() {
 }
 
 const OFFICIAL_LINKS = {
-  samples: [
-    ["lower", "https://iseelower.erblearn.org/"],
-    ["middle", "https://iseemiddle.erblearn.org/"],
-    ["upper", "https://iseeupper.erblearn.org/"]
-  ],
+  samples: {
+    lower: "https://iseelower.erblearn.org/",
+    middle: "https://iseemiddle.erblearn.org/",
+    upper: "https://iseeupper.erblearn.org/"
+  },
   guides: [
     ["lower", "https://cdn.erblearn.org/www/20210712_ERB_ISEE_What_To_Expect_Guide_Lower-Level.pdf"],
     ["middle", "https://cdn.erblearn.org/www/20210712_ERB_ISEE_What_to_Expect_Guide_Middle-Level.pdf"],
@@ -344,6 +344,7 @@ const OFFICIAL_LINKS = {
 };
 
 function renderOfficialPractice() {
+  $("#officialSample").href = OFFICIAL_LINKS.samples[state.level];
   const links = (items) => items
     .filter(([id]) => id === state.level)
     .map(([id, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${escapeHtml(i18n.levelText(id))}</a></li>`)
@@ -353,7 +354,6 @@ function renderOfficialPractice() {
       <summary>${uiPair("officialPracticeTitle")}</summary>
       <p>${uiPair("officialPracticeCopy")}</p>
       <div class="official-links">
-        <div><strong>${uiPair("officialSampleTests")}</strong><ul>${links(OFFICIAL_LINKS.samples)}</ul></div>
         <div><strong>${uiPair("officialGuides")}</strong><ul>${links(OFFICIAL_LINKS.guides)}</ul></div>
       </div>
       <p><a href="${OFFICIAL_LINKS.preparation}" target="_blank" rel="noopener">${uiPair("officialMore")}</a></p>
@@ -858,15 +858,22 @@ function renderTopicMap() {
 // --- Views and deep links ---------------------------------------------------------
 
 function setActiveView(view) {
+  if (view === "quiz") view = "problems";
   state.activeView = view;
+  const isQuiz = view === "problems" || view === "words";
   const isStudy = view === "study";
   $("#studySidebar").hidden = !isStudy;
   $(".app-shell").classList.toggle("full-width", !isStudy);
   document.querySelectorAll("[data-view]").forEach((tab) => {
-    const isActive = tab.dataset.view === view;
+    const isActive = tab.dataset.view === (isQuiz ? "quiz" : view);
     tab.classList.toggle("active", isActive);
     tab.setAttribute("aria-selected", String(isActive));
     $(`#${tab.getAttribute("aria-controls")}`).hidden = !isActive;
+  });
+  document.querySelectorAll("[data-quiz-mode]").forEach((button) => {
+    const selected = button.dataset.quizMode === view;
+    button.setAttribute("aria-pressed", String(selected));
+    $(`#${button.getAttribute("aria-controls")}`).hidden = !selected;
   });
   if (view === "problems") {
     explorer.populateFilters();
@@ -943,7 +950,7 @@ function applyDeepLink() {
     state.activeConceptId = concept;
     state.activeView = "study";
     render();
-  } else if (["study", "problems", "glossary", "words", "vocab", "map"].includes(viewName)) {
+  } else if (["study", "quiz", "problems", "glossary", "words", "vocab", "map"].includes(viewName)) {
     state.activeView = viewName;
     render();
   } else if (testPanel.running) {
@@ -966,6 +973,9 @@ function wireControls() {
   });
   document.querySelectorAll("[data-view]").forEach((tab) => {
     tab.addEventListener("click", () => setActiveView(tab.dataset.view));
+  });
+  document.querySelectorAll("[data-quiz-mode]").forEach((button) => {
+    button.addEventListener("click", () => setActiveView(button.dataset.quizMode));
   });
   $("#levelSelect").addEventListener("change", (event) => {
     if (applyLevel(event.target.value)) render();
