@@ -17,7 +17,7 @@ export function escapeRegExp(value) {
 }
 
 export function slugifyTerm(text) {
-  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 // Builds an inline glossary linker. Only math and literary terms are linked

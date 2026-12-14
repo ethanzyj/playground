@@ -1,6 +1,7 @@
 export const GLOSSARY_ENTRIES = [
   {
     kind: "vocab", level: "upper", categoryEn: "Character & Personality", categoryZh: "品格与性格",
+    alsoLevels: ["middle"],
     en: "fastidious", zh: "挑剔的；过分讲究的", pos: "adj.",
     noteEn: "Paying very close attention to detail and hard to please; wanting everything to be exactly right.",
     noteZh: "对细节极为留意、不易满意；总希望事事做得恰到好处。",
@@ -82,6 +83,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Character & Personality", categoryZh: "品格与性格",
+    alsoLevels: ["middle"],
     en: "conscientious", zh: "认真负责的；尽心尽力的", pos: "adj.",
     noteEn: "Careful, hardworking and determined to do a task properly and fulfill one’s duties.",
     noteZh: "认真、勤勉，一心要把事情做好、尽到责任。",
@@ -145,6 +147,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Character & Personality", categoryZh: "品格与性格",
+    alsoLevels: ["middle"],
     en: "audacious", zh: "大胆的；无畏的；放肆的", pos: "adj.",
     noteEn: "Willing to take bold risks; daring. It can also mean shamelessly disrespectful.",
     noteZh: "敢于冒险、胆大；有时也指放肆、无礼。",
@@ -154,6 +157,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "ambivalent", zh: "心情矛盾的；爱恨交织的", pos: "adj.",
     noteEn: "Having mixed or conflicting feelings about something or someone at the same time; it does not mean “indifferent.” From Latin ambi- (“both”).",
     noteZh: "对同一件事或同一个人同时怀有互相冲突的情感；并不等于“漠不关心”。词源：ambi-（两者）。",
@@ -163,6 +167,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "ardent", zh: "热情的；热切的；热烈的", pos: "adj.",
     noteEn: "Showing strong enthusiasm or passion for a person, cause or activity.",
     noteZh: "对人、事业或活动怀有强烈的热情，热切投入。",
@@ -190,6 +195,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "melancholy", zh: "忧郁；忧伤的；郁郁寡欢的", pos: "n./adj.",
     noteEn: "A deep, lingering sadness without an obvious cause (noun); feeling or showing that kind of gloomy sadness (adjective).",
     noteZh: "名词：挥之不去的深深忧伤，常无明显原因；形容词：忧郁的、郁郁寡欢的。",
@@ -199,6 +205,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "disdain", zh: "鄙视；不屑；轻蔑", pos: "n./v.",
     noteEn: "A feeling that someone or something is unworthy of respect or attention (noun); to regard with that feeling, or to refuse something out of pride (verb).",
     noteZh: "认为某人或某事不值得尊重或理会的轻蔑感；作动词指鄙视，或出于傲慢而不屑去做。",
@@ -208,6 +215,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Feelings & Attitudes", categoryZh: "情感与态度",
+    alsoLevels: ["middle"],
     en: "trepidation", zh: "惶恐；忐忑不安", pos: "n.",
     noteEn: "A feeling of fear or anxiety about something that is going to happen.",
     noteZh: "对即将发生的事情感到恐惧或忧虑，心里忐忑不安。",
@@ -325,6 +333,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "exacerbate", zh: "使恶化；使加剧", pos: "v.",
     noteEn: "To make a problem, pain or bad situation worse.",
     noteZh: "使问题、疼痛或糟糕的局面变得更严重。",
@@ -334,6 +343,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "mitigate", zh: "减轻；缓和", pos: "v.",
     noteEn: "To make something harmful, painful or severe less intense.",
     noteZh: "使有害、痛苦或严重的事物程度减轻。",
@@ -352,6 +362,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "squander", zh: "浪费；挥霍", pos: "v.",
     noteEn: "To waste money, time or chances carelessly or foolishly.",
     noteZh: "不加爱惜地浪费金钱、时间或机会。",
@@ -379,6 +390,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "impede", zh: "阻碍；妨碍", pos: "v.",
     noteEn: "To slow down or get in the way of progress or movement.",
     noteZh: "拖慢或妨碍进展或行动。",
@@ -397,6 +409,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Actions & Change", categoryZh: "行为与变化",
+    alsoLevels: ["middle"],
     en: "relinquish", zh: "放弃；交出；让出", pos: "v.",
     noteEn: "To give up or let go of something, such as a right, a position or a possession, often unwillingly.",
     noteZh: "放弃或交出权利、职位或财物，常带有不情愿的意味。",
@@ -523,6 +536,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "cursory", zh: "草率的；匆匆的；敷衍的", pos: "adj.",
     noteEn: "Done quickly without attention to detail; hasty and not thorough.",
     noteZh: "匆忙做完、不注意细节；草草了事，不够彻底。",
@@ -532,6 +546,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "conjecture", zh: "推测；猜想", pos: "n./v.",
     noteEn: "An opinion or conclusion based on incomplete information rather than proof (noun); to form such an opinion (verb).",
     noteZh: "根据不完整的信息而非证据得出的看法或结论；作动词指推测、猜测。",
@@ -541,6 +556,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "fallacy", zh: "谬误；谬论；错误观念", pos: "n.",
     noteEn: "A mistaken belief, or a flaw in reasoning that makes an argument look sound when it is not.",
     noteZh: "错误的看法；或指推理中的漏洞，使论证看似成立、实则不然。",
@@ -577,6 +593,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "corroborate", zh: "证实；进一步证明", pos: "v.",
     noteEn: "To support a statement, theory or claim by providing additional evidence or testimony. From Latin com- (“together”) + roborare (“to strengthen”).",
     noteZh: "提供更多证据或证词来支持某一说法、理论或主张，从而加以证实。词源：拉丁语 com-（一起）+ roborare（加强）。",
@@ -613,6 +630,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "digress", zh: "离题；岔开话题", pos: "v.",
     noteEn: "To wander away from the main subject when speaking or writing.",
     noteZh: "在说话或写作时偏离主题。",
@@ -622,6 +640,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Thinking & Communication", categoryZh: "思考与表达",
+    alsoLevels: ["middle"],
     en: "insinuate", zh: "暗示（不好的事）；影射", pos: "v.",
     noteEn: "To suggest something unpleasant or negative in a sly, indirect way, without saying it openly.",
     noteZh: "用含蓄、不直说的方式暗示（通常是不好的）事情；含沙射影。",
@@ -649,6 +668,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "sovereign", zh: "拥有主权的；独立自主的；君主", pos: "adj./n.",
     noteEn: "Having supreme power or complete independence, as a nation does when it answers to no outside authority. As a noun, a sovereign is a monarch or supreme ruler.",
     noteZh: "拥有最高权力或完全独立，如不受外部权威管辖的主权国家；作名词指君主、最高统治者。",
@@ -658,6 +678,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Society & Government", categoryZh: "社会与政府",
+    alsoLevels: ["middle"],
     en: "dissent", zh: "异议；不同意；持异议", pos: "n./v.",
     noteEn: "Open disagreement with an official decision or a majority opinion (noun); to disagree publicly (verb).",
     noteZh: "对官方决定或多数人意见公开表示不同意；作动词指持异议、不赞同。",
@@ -811,6 +832,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "copious", zh: "大量的；丰富的", pos: "adj.",
     noteEn: "Existing in large amounts; plentiful and abundant.",
     noteZh: "数量很大；充裕、丰富。",
@@ -847,6 +869,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Quantity, Size & Degree", categoryZh: "数量、大小与程度",
+    alsoLevels: ["middle"],
     en: "dearth", zh: "缺乏；匮乏", pos: "n.",
     noteEn: "A lack or shortage of something; an amount that is too small.",
     noteZh: "某物的缺乏或短缺；数量太少。",
@@ -1000,6 +1023,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "turbulent", zh: "湍急的；动荡的；骚乱的", pos: "adj.",
     noteEn: "Moving in a violent, unsteady way, as rough water or air does; also, full of conflict, confusion or sudden change.",
     noteZh: "剧烈而不稳定地运动，如汹涌的水流或气流；也指充满冲突、混乱或剧变。",
@@ -1099,6 +1123,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "luminous", zh: "发光的；明亮的；夺目的", pos: "adj.",
     noteEn: "Giving off light; shining and bright, especially in the dark. From Latin lumen (“light”).",
     noteZh: "能发光、明亮闪耀，尤其在黑暗中。词源：拉丁语 lumen（光）。",
@@ -1108,6 +1133,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Nature & Science", categoryZh: "自然与科学",
+    alsoLevels: ["middle"],
     en: "erode", zh: "侵蚀；腐蚀；逐渐削弱", pos: "v.",
     noteEn: "To wear away gradually by wind, water or friction; also, to destroy or weaken something slowly over time.",
     noteZh: "被风、水或摩擦逐渐磨损；也比喻慢慢损害、削弱某事物。",
@@ -1144,6 +1170,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "benign", zh: "良性的；温和的；无害的", pos: "adj.",
     noteEn: "Not harmful; gentle and kindly in nature. In medicine, a benign tumor is not cancerous. From Latin bene (“well, good”).",
     noteZh: "无害的；温和善良的。医学上，良性肿瘤指非癌性的肿瘤。词源：拉丁语 bene（好）。",
@@ -1216,6 +1243,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Qualities & Descriptions", categoryZh: "性质与描述",
+    alsoLevels: ["middle"],
     en: "blatant", zh: "明目张胆的；公然的", pos: "adj.",
     noteEn: "Done in an obvious, open way with no attempt to hide it, usually something bad.",
     noteZh: "毫不掩饰、公然做出（通常指坏事）；明目张胆。",
@@ -1288,6 +1316,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "belligerent", zh: "好战的；好斗的；挑衅的", pos: "adj.",
     noteEn: "Hostile and aggressive, ready to start a fight or argument. From Latin bellum (“war”) + gerere (“to wage”).",
     noteZh: "怀有敌意、咄咄逼人，随时准备打架或争吵。词源：拉丁语 bellum（战争）+ gerere（进行）。",
@@ -1333,6 +1362,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "antagonize", zh: "激起敌意；与……对立；惹恼", pos: "v.",
     noteEn: "To cause someone to feel angry or hostile toward you, usually by provoking or annoying them.",
     noteZh: "招惹、激怒他人，使其对你产生敌意。",
@@ -1342,6 +1372,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "rebuke", zh: "斥责；责备；指责", pos: "v./n.",
     noteEn: "To express sharp disapproval or criticism of someone for something they have done (verb); such a sharp criticism (noun).",
     noteZh: "因某人的所作所为而严厉批评、斥责；作名词指严厉的责备。",
@@ -1423,6 +1454,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "rapport", zh: "融洽的关系；默契；和谐关系", pos: "n.",
     noteEn: "A close, harmonious relationship in which people understand one another and communicate easily.",
     noteZh: "彼此理解、沟通顺畅的亲近和谐关系；默契。",
@@ -1432,6 +1464,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     kind: "vocab", level: "upper", categoryEn: "Conflict & Agreement", categoryZh: "冲突与和解",
+    alsoLevels: ["middle"],
     en: "unanimous", zh: "一致同意的；全体一致的", pos: "adj.",
     noteEn: "Agreed on by everyone, with no one disagreeing. From Latin unus (“one”) + animus (“mind”).",
     noteZh: "所有人都同意、无人反对。词源：拉丁语 unus（一）+ animus（心）。",

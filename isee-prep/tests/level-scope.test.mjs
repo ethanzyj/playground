@@ -54,17 +54,26 @@ test("Middle shows every concept; Lower hides the concepts that are not tested a
   assert.ok(lower.concepts.length < concepts.length);
 });
 
-test("vocabulary belongs to one level while shared terms follow concept applicability", () => {
+test("vocabulary lives at its home level (plus any alsoLevels) while shared terms follow concept applicability", () => {
   for (const level of LEVELS) {
     const scope = scopeFor(level.id);
     const vocabulary = scope.glossary.filter((term) => term.kind === "vocab");
-    assert.ok(vocabulary.length > 0 && vocabulary.every((term) => term.level === level.id));
+    assert.ok(vocabulary.length > 0 && vocabulary.every((term) => term.level === level.id || term.alsoLevels?.includes(level.id)));
+    assert.equal(vocabulary.length, GLOSSARY.filter((term) => term.kind === "vocab" && (term.level === level.id || term.alsoLevels?.includes(level.id))).length);
     for (const term of scope.glossary) assert.ok(termInLevel(term, level.id, conceptById));
   }
-  const total = GLOSSARY.filter((term) => term.kind === "vocab").length;
-  assert.equal(LEVELS.reduce((sum, level) => sum + scopeFor(level.id).glossary.filter((term) => term.kind === "vocab").length, 0), total);
+  const memberships = GLOSSARY.filter((term) => term.kind === "vocab").reduce((sum, term) => sum + 1 + (term.alsoLevels?.length ?? 0), 0);
+  assert.equal(LEVELS.reduce((sum, level) => sum + scopeFor(level.id).glossary.filter((term) => term.kind === "vocab").length, 0), memberships);
   const middle = scopeFor("middle").glossary;
   assert.equal(middle.filter((term) => term.kind !== "vocab").length, GLOSSARY.filter((term) => term.kind !== "vocab").length);
+});
+
+test("a vocabulary word with alsoLevels appears at each of its levels and nowhere else", () => {
+  const word = { kind: "vocab", level: "lower", alsoLevels: ["middle"], conceptIds: [] };
+  assert.ok(termInLevel(word, "lower", conceptById));
+  assert.ok(termInLevel(word, "middle", conceptById));
+  assert.ok(!termInLevel(word, "upper", conceptById));
+  assert.ok(!termInLevel({ ...word, alsoLevels: undefined }, "middle", conceptById));
 });
 
 test("scopes are cached and reject unknown levels", () => {

@@ -28,8 +28,8 @@ every tab:
   quantitative comparisons, for example), with progress counts for that level.
 - **Problem Explorer** and **Timed practice**: only that level's problems, at
   that level's official pace. The dropdown is locked while a timed test runs.
-- **Glossary** and **Topic Map**: the shared math and reading terms plus that
-  level's vocabulary words.
+- **Glossary**, **Word Practice** and **Topic Map**: the shared math and reading
+  terms plus that level's vocabulary words.
 - **Essay practice**, the **exam facts** card and the **official sample test
   links** follow the level too.
 
@@ -47,6 +47,12 @@ last ten years do not exist publicly and are not included here. Instead:
   the published ISEE blueprint: the sections, question types, item counts and
   timings for each level. Every answer key was re-solved independently, without
   the key, and matched.
+- The Middle Level word selection follows the public word list at
+  https://www.piqosity.com/isee-middle-level-vocabulary-list/ (the words only).
+  Every definition, example sentence, synonym and Chinese translation was
+  written for this site, and an independent review pass checked the entries.
+  Words from that list that already existed as math or reading/writing terms
+  (such as *equation* or *antagonist*) keep their existing entries.
 - The site links to the official free resources (sample tests, "What to
   Expect" guides, preparation pages) from the **Official practice** block on the
   Problem Explorer tab. Use those for the closest-to-real experience; they are
@@ -57,9 +63,10 @@ last ten years do not exist publicly and are not included here. Instead:
 ## What is included
 
 At a glance: **417 practice problems** (Lower 84, **Middle 222**, Upper 111,
-with 15 reading passages), **38 study concepts**, **846 glossary entries** (459
-vocabulary words) and **15 essay prompts**. Middle Level has the deepest bank:
-222 problems, more than the 160 questions of one real test.
+with 15 reading passages), **38 study concepts**, **1,670 glossary entries**
+(1,283 vocabulary words; **about 1,050 at Middle Level**) and **15 essay
+prompts**. Middle Level has the deepest bank: 222 problems, more than the 160
+questions of one real test.
 
 | Area | Content |
 | --- | --- |
@@ -67,7 +74,8 @@ vocabulary words) and **15 essay prompts**. Middle Level has the deepest bank:
 | **Problem Explorer** | Original multiple-choice practice: synonyms, sentence completions, quantitative word problems, quantitative comparisons (Middle/Upper), reading passages with questions, and Mathematics Achievement. Filter by section, type, difficulty, concept, answer status and review list. Every problem has a bilingual explanation. |
 | **Timed practice** | A test mode that uses the real ISEE pace for the chosen section (or a short mixed set). The deadline is wall-clock based, survives reloads, submits at zero, then shows a score, a breakdown by concept and the full explanations. Wrong answers are added to the review list. |
 | **Essay practice** | Age-appropriate essay prompts for each level with a 30-minute writing timer, word count and autosaved drafts. The real essay is unscored and sent to schools, so there is no automatic grading. |
-| **Glossary** | Math terms, vocabulary by level (with part of speech, example sentence and synonyms) and literary terms, searchable and filterable. Terms are linked inside lessons and explanations with hover/tap tooltips. |
+| **Glossary** | Math terms, vocabulary by level (A–Z, with part of speech, example sentence and synonyms; a word taught at more than one level shows every level chip) and literary terms, searchable and filterable. Every English headword has a speaker button that plays a recorded pronunciation in a warm, natural voice (see "Pronunciation recordings" below); a word without a recording, or a browser that cannot play it, uses the browser's built-in speech synthesis instead (the button is hidden when neither is available). Terms are linked inside lessons and explanations with hover/tap tooltips. |
+| **Word Practice** | Vocabulary drills built from the glossary entries for the chosen level, in the two question types of ISEE Verbal Reasoning: synonyms (pick the word closest in meaning) and sentence completion (the entry's example with the word blanked out). There are no antonym drills, because the ISEE has no antonym questions. Choose a question type, a theme, "not mastered yet" or all words, and 5, 10 or 20 questions. A pointer click answers at once, the keyboard selects and Enter checks (1–4 also answer), and "I don't know" reveals the answer. After each answer you see the word card (meaning, example, synonyms) and can mark the word mastered; the results page lists the words to review and can replay just the missed ones. The synonym question word and the word card have a speaker button, so you can hear the word without giving the answer away. |
 | **Topic Map** | An overview of every topic, concept and linked vocabulary. |
 | **Progress** | Mark concepts and vocabulary as mastered; tag each problem as "need help understanding", "need a starting point" or "have an approach"; answer history with accuracy by section; a Review collection (wrong answers are added automatically); and a JSON progress export (all levels). |
 
@@ -130,6 +138,11 @@ assets/
   cloud-mastery.mjs      sync of mastery, review collection and answers
   vendor/supabase.mjs    bundled supabase-js (licenses in THIRD_PARTY_LICENSES.txt)
   explorer.mjs           Problem Explorer filters, cards, answer checking
+  word-practice.mjs      vocabulary drill generator (synonym, sentence completion); DOM-free
+  word-practice-view.mjs Word Practice screens (settings, questions, results)
+  speech.mjs             speaker buttons: play a word's recorded clip, or read it with the browser's speech synthesis
+  audio-clips.mjs        generated list of the recorded headwords (do not edit by hand)
+  audio/af_heart/        one small MP3 per glossary headword (generated)
   problem-view.mjs       problem, passage and explanation rendering
   test-mode.mjs          timed-practice logic (pace, scoring, session)
   test-panel.mjs         timed-practice UI
@@ -144,6 +157,7 @@ assets/
 supabase/isee-schema.sql one-time database setup for account sync
 tests/                   unit, render, cloud-sync and content-validation tests
 scripts/bump-version.mjs cache-busting helper
+scripts/generate-audio.py records the pronunciation clips (reads the headwords via scripts/audio-words.mjs)
 ```
 
 ## Adding or editing content
@@ -161,6 +175,16 @@ Check a single file while writing:
 node tests/check-content-file.mjs assets/content/problems-reading-1.mjs
 ```
 
+Vocabulary entries (`kind: "vocab"`) carry a part of speech, an example that
+uses the word, and up to six synonyms. A word that is also taught at another
+level lists it in `alsoLevels` (for example `alsoLevels: ["middle"]` on a Lower
+word). The Word Practice drills read the entries directly: the example sentence
+becomes the fill-in question, and `synonyms` supply the synonym answers and
+distractors. An opposite named in a note (`Opposite: careless.`, or
+`Opposite: peaceful or gentle.` for two) is never asked about, since the ISEE has
+no antonym questions; it is only offered now and then as a tempting wrong choice
+in that word's synonym question.
+
 Then run all tests (unit, render, cloud sync and full content validation):
 
 ```sh
@@ -176,10 +200,42 @@ npm run bump-version
 
 `tests/validate-content.mjs` fails if the stamp is not uniform.
 
+## Pronunciation recordings
+
+The speaker buttons play pre-recorded clips so that every browser hears the
+same warm voice; browsers' built-in voices vary a lot and are often robotic.
+The clips are spoken by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M),
+an open-weight text-to-speech model (Apache-2.0 licence), in its American
+voice `af_heart`. Where a word's sound depends on its part of speech
+("minute", "rebel", "contrast"), the glossary's part of speech picks the
+pronunciation. Each clip is a mono MP3 of about 6 KB in
+`assets/audio/af_heart/`; `assets/audio-clips.mjs` lists the recorded words,
+and `tests/validate-content.mjs` checks that the list and the files match.
+
+After adding or renaming glossary headwords, record the new words (setup
+steps are at the top of the script):
+
+```sh
+python scripts/generate-audio.py            # only words without a clip
+python scripts/generate-audio.py --check    # also transcribe every clip with Whisper and list mismatches
+```
+
+`--force` re-records everything and `--only slug,slug` re-records chosen
+words. `--check` transcribes each clip with Whisper (`small.en`) and lists the
+clips whose transcript is close to the word neither in spelling nor in sound.
+A word the model garbles can be given its own settings in the script's
+`VARIANTS` table (a speed, a style vector, a closing mark, or a short lead-in
+such as "Next word:" that is said first and cut off the clip) or hand-written
+phonemes in `PHONEMES`; a word listed in `SKIP` is left to the browser's speech
+synthesis. At present every headword has a clip that passes the check, and
+`SKIP` is empty. Until a word is recorded, its button falls back to the
+browser's speech synthesis.
+
 ## Publishing
 
 The site is served by GitHub Pages from the `gh-pages` branch, in an `isee/`
-folder next to the AMC 10 site. To publish, copy `index.html` and `assets/` into
+folder next to the AMC 10 site. To publish, copy `index.html` and `assets/`
+(including `assets/audio/`) into
 `isee/` on that branch (replacing the old copy), commit and push it. Nothing is
 built.
 

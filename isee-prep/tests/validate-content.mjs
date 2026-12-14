@@ -1,9 +1,16 @@
 // Whole-site content and wiring validation. Run with `npm run check:content`.
 // Collects every failure and reports them together.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { TOPICS, PROBLEMS, PASSAGES, GLOSSARY, ESSAY_PROMPTS, allConcepts } from "../assets/data.mjs";
 import { UI_TEXT } from "../assets/ui-text.mjs";
+import { CLIP_SLUGS, CLIP_VOICE } from "../assets/audio-clips.mjs";
+import { clipSlug } from "../assets/speech.mjs";
+import { VOCAB_NOTES } from "../assets/content/vocab-notes.mjs";
+import { ZIPF } from "../assets/content/vocab-frequency.mjs";
+import { ROOTS_BY_KEY } from "../assets/content/word-roots.mjs";
+import { createLevelScopes } from "../assets/level-scope.mjs";
+import { mentions } from "../assets/vocab-items.mjs";
 import {
   TAXONOMY_CONCEPTS,
   TOPIC_TAXONOMY,
@@ -108,7 +115,7 @@ check(PROBLEMS.filter((problem) => problem.figure).length >= 20, "Expected at le
 
 // Vocabulary and glossary volume.
 const vocab = GLOSSARY.filter((term) => term.kind === "vocab");
-for (const [level, minimum] of [["lower", 90], ["middle", 100], ["upper", 100]]) {
+for (const [level, minimum] of [["lower", 90], ["middle", 950], ["upper", 100]]) {
   check(vocab.filter((term) => term.level === level).length >= minimum, `Expected at least ${minimum} ${level} vocabulary words.`);
 }
 check(GLOSSARY.filter((term) => term.kind === "math").length >= 100, "Expected at least 100 math glossary terms.");
@@ -176,9 +183,10 @@ for (const id of [
   "typeFilter", "difficultyFilter", "answerFilter", "problemProgressFilter", "reviewOnly", "reviewCollectionCount",
   "progressOverviewHeading", "progressScope", "progressTotals", "progressMeter", "progressBreakdown", "exportProgress",
   "progressExportError", "glossarySearch", "glossaryKindFilter", "glossaryConceptFilter",
-  "glossaryMasteryFilter", "glossaryCount", "glossaryList", "glossaryMore", "mapSearch", "mapExpandAll", "mapCollapseAll",
+  "glossaryMasteryFilter", "glossaryCount", "glossaryList", "glossaryMore", "glossaryPractice", "mapSearch", "mapExpandAll", "mapCollapseAll",
   "mapCount", "topicMapTree", "themeToggle", "themeError", "storageWarning", "searchInput", "conceptMasteryFilter",
   "studyPanel", "problemsPanel", "glossaryPanel", "mapPanel", "studyTab", "problemsTab", "glossaryTab", "mapTab", "languageMode",
+  "wordsPanel", "wordsTab", "wordPracticeRoot",
   "accountHeading", "accountLanding", "accountLandingTitle", "accountLandingCopy", "accountIdentity", "accountSyncStatus", "accountMessage",
   "accountLoginMethods", "accountLoginMethod", "accountLoginMethodLabel", "accountPasswordForm", "accountUsername", "accountUsernameLabel",
   "accountPassword", "accountPasswordLabel", "accountPasswordSignIn", "accountForm", "accountEmail", "accountEmailLabel", "accountSendLink",
@@ -227,6 +235,59 @@ for (const [name, source] of Object.entries(sources)) {
   check(!/amc10-/i.test(source.replaceAll("@users.amc10-prep.invalid", "")), `${name} still uses an amc10- storage key.`);
 }
 
+// --- Vocab System notes ---------------------------------------------------------------------
+// Every vocabulary headword needs a definition, a connotation and a frequency. Word parts must exist and
+// be spelt in the word; confusable words are listed both ways, share a level and are not synonyms.
+const vocabById = new Map(vocab.map((term) => [term.en.toLowerCase().trim(), term]));
+const scopeFor = createLevelScopes({ topics: TOPICS, concepts, problems: PROBLEMS, glossary: GLOSSARY });
+const vocabLevels = new Map([...vocabById.keys()].map((id) => [id, new Set()]));
+for (const level of LEVELS) {
+  for (const term of scopeFor(level.id).glossary) {
+    if (term.kind === "vocab") vocabLevels.get(term.en.toLowerCase().trim())?.add(level.id);
+  }
+}
+const synonymsOf = (id) => new Set((vocabById.get(id)?.synonyms ?? []).map((word) => word.toLowerCase().trim()));
+for (const id of vocabById.keys()) {
+  check(VOCAB_NOTES[id], `Vocabulary word "${id}" has no entry in assets/content/vocab-notes.mjs.`);
+  check(typeof ZIPF[id] === "number", `Vocabulary word "${id}" has no frequency in assets/content/vocab-frequency.mjs. Run scripts/word-frequency.py.`);
+}
+for (const [id, note] of Object.entries(VOCAB_NOTES)) {
+  const where = `vocab-notes.mjs "${id}"`;
+  check(vocabById.has(id), `${where} is not a vocabulary headword (keys are lowercase headwords).`);
+  check(Object.keys(note).every((key) => ["def", "pol", "roots", "conf"].includes(key)), `${where} has an unknown field.`);
+  check(
+    typeof note.def === "string" && note.def.trim() === note.def && note.def.length >= 3 && note.def.length <= 90 && !hasCjk(note.def),
+    `${where} needs a short English definition.`
+  );
+  check(!mentions(note.def, id), `${where}: the definition gives the word away.`);
+  check(["+", "-", "0"].includes(note.pol), `${where}: pol must be "+", "-" or "0".`);
+  check(!note.roots || (note.roots.length && new Set(note.roots).size === note.roots.length), `${where}: roots must be a non-empty list without repeats.`);
+  const letters = id.replace(/[^a-z]/g, "");
+  for (const key of note.roots ?? []) {
+    const part = ROOTS_BY_KEY.get(key);
+    check(part, `${where}: unknown word part "${key}".`);
+    check(!part || part.forms.some((form) => letters.includes(form)), `${where}: no spelling of "${key}" appears in the word.`);
+  }
+  check(!note.conf || note.conf.length, `${where}: conf must not be empty.`);
+  for (const other of note.conf ?? []) {
+    check(other !== id && VOCAB_NOTES[other]?.conf?.includes(id), `${where}: confusable "${other}" must list "${id}" back.`);
+    const shared = [...(vocabLevels.get(id) ?? [])].some((level) => vocabLevels.get(other)?.has(level));
+    check(shared, `${where}: confusable "${other}" shares no level with it.`);
+    check(!synonymsOf(id).has(other) && !synonymsOf(other).has(id), `${where}: "${other}" is a synonym, not a confusable word.`);
+  }
+}
+
+// --- Pronunciation clips ------------------------------------------------------------------
+// The clip list and the recordings must match; a headword without a clip is read by the browser's own voice.
+const clipDirectory = new URL(`../assets/audio/${CLIP_VOICE}/`, import.meta.url);
+const clipFiles = new Set(existsSync(clipDirectory) ? readdirSync(clipDirectory).filter((name) => name.endsWith(".mp3")).map((name) => name.slice(0, -4)) : []);
+for (const slug of CLIP_SLUGS) check(clipFiles.has(slug), `assets/audio-clips.mjs lists "${slug}", but assets/audio/${CLIP_VOICE}/${slug}.mp3 is missing.`);
+for (const slug of clipFiles) check(CLIP_SLUGS.has(slug), `assets/audio/${CLIP_VOICE}/${slug}.mp3 is not in assets/audio-clips.mjs. Run scripts/generate-audio.py.`);
+const unrecorded = [...new Set(GLOSSARY.map((term) => clipSlug(term.en)))].filter((slug) => slug && !CLIP_SLUGS.has(slug));
+if (unrecorded.length) {
+  warnings.push(`${unrecorded.length} glossary headword(s) have no recorded pronunciation, so the browser's voice reads them (${unrecorded.slice(0, 8).join(", ")}${unrecorded.length > 8 ? ", …" : ""}). Run scripts/generate-audio.py.`);
+}
+
 if (warnings.length) console.warn(`Warnings:\n  ${warnings.join("\n  ")}`);
 if (failures.length) {
   console.error(`\n${failures.length} validation failure(s):`);
@@ -237,5 +298,7 @@ if (failures.length) {
 
 console.log(
   `Validated ${TOPICS.length} topics, ${concepts.length} concepts, ${PROBLEMS.length} practice problems `
-  + `(${PASSAGES.length} reading passages), ${GLOSSARY.length} glossary entries (${vocab.length} vocabulary words) and ${ESSAY_PROMPTS.length} essay prompts.`
+  + `(${PASSAGES.length} reading passages), ${GLOSSARY.length} glossary entries (${vocab.length} vocabulary words, `
+  + `${Object.keys(VOCAB_NOTES).length} with study notes) and ${ESSAY_PROMPTS.length} essay prompts; `
+  + `${CLIP_SLUGS.size} headwords have a recorded pronunciation.`
 );

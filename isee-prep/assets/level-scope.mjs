@@ -2,7 +2,7 @@
 // which concepts, problems and glossary terms belong to a level and which level a link
 // should switch to, so every tab applies the same rule.
 
-import { LEVELS, DEFAULT_LEVEL } from "./taxonomy.mjs?v=20261116-3";
+import { LEVELS, DEFAULT_LEVEL } from "./taxonomy.mjs?v=20261213-1";
 
 export { DEFAULT_LEVEL };
 
@@ -20,10 +20,11 @@ export function conceptInLevel(concept, level) {
   return concept.levels.includes(level);
 }
 
-// Vocabulary words belong to one level. Math and reading/writing terms are shared, so
-// they are in scope whenever a concept they explain is tested at the level.
+// A vocabulary word has one home level and may also be taught at others (`alsoLevels`).
+// Math and reading/writing terms are shared, so they are in scope whenever a concept
+// they explain is tested at the level.
 export function termInLevel(term, level, conceptById) {
-  if (term.kind === "vocab") return term.level === level;
+  if (term.kind === "vocab") return term.level === level || (term.alsoLevels ?? []).includes(level);
   return term.conceptIds.some((id) => {
     const concept = conceptById.get(id);
     return concept ? conceptInLevel(concept, level) : false;

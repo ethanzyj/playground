@@ -20,7 +20,7 @@
         console.error("Unable to read the saved theme.", error);
       }
     </script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261116-3" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261213-1" />
     <script>
       window.MathJax = {
         tex: {
@@ -152,6 +152,9 @@
           <button id="glossaryTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="glossaryPanel" data-view="glossary" data-i18n="glossary">
             Glossary <span>词汇表</span>
           </button>
+          <button id="wordsTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="wordsPanel" data-view="words" data-i18n="wordPractice">
+            Word Practice <span>词汇练习</span>
+          </button>
           <button id="mapTab" class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" data-view="map" data-i18n="topicMap">
             Topic Map <span>知识图谱</span>
           </button>
@@ -258,6 +261,7 @@
               <p class="eyebrow" data-i18n="glossaryEyebrow">Vocabulary / 词汇表</p>
               <h2 id="glossaryHeading" data-i18n="bilingualGlossary">Bilingual Glossary</h2>
               <p id="glossaryCount" class="result-count"></p>
+              <button id="glossaryPractice" class="text-button" type="button" data-i18n="glossaryPractice" hidden>Practise these words</button>
             </div>
             <label class="glossary-search">
               <span data-i18n="searchGlossary">Search glossary / 搜索词汇</span>
@@ -269,8 +273,16 @@
               <select id="glossaryMasteryFilter" aria-label="Filter vocabulary by mastery" data-i18n-aria-label="filterGlossaryMastery"></select>
             </div>
           </div>
+          <aside id="glossarySource" class="glossary-source" hidden>
+            <p data-i18n="glossarySource"></p>
+            <a class="text-button" href="https://www.piqosity.com/isee-middle-level-vocabulary-list/" target="_blank" rel="noopener noreferrer" data-i18n="glossarySourceLink"></a>
+          </aside>
           <div id="glossaryList" class="glossary-grid"></div>
           <button id="glossaryMore" class="mastery glossary-more" type="button" hidden></button>
+        </section>
+
+        <section id="wordsPanel" class="word-practice-panel view-panel" role="tabpanel" aria-labelledby="wordsTab" hidden>
+          <div id="wordPracticeRoot"></div>
         </section>
 
         <section id="mapPanel" class="topic-map view-panel" role="tabpanel" aria-labelledby="mapTab" hidden>
@@ -294,6 +306,6 @@
       </section>
     </main>
 
-    <script type="module" src="assets/app.mjs?v=20261116-3"></script>
+    <script type="module" src="assets/app.mjs?v=20261213-1"></script>
   </body>
 </html>

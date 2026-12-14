@@ -16,6 +16,7 @@ test("escapeHtml escapes the four dangerous characters", () => {
 test("slugifyTerm produces stable anchors", () => {
   assert.equal(slugifyTerm("Heron's Formula"), "heron-s-formula");
   assert.equal(slugifyTerm("  Least Common Multiple "), "least-common-multiple");
+  assert.equal(slugifyTerm("blasé"), "blase");
 });
 
 test("linker links each non-vocabulary term once per block and never vocabulary words", () => {

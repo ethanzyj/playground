@@ -22,6 +22,8 @@ const MATH_SEGMENT = /\\\([\s\S]*?\\\)/g;
 const BLANK = /_{3,}/g;
 const POS = /^(n|v|adj|adv|prep|conj)\.(\/(n|v|adj|adv)\.)*$/;
 const WORD = /^[a-z]+(?:[-'][a-z]+)*$/;
+// Glossary headwords may carry a French diacritic, e.g. "blasé".
+const VOCAB_WORD = /^[a-zà-öø-ÿ]+(?:[-'][a-zà-öø-ÿ]+)*$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const hasCjk = (value) => CJK.test(value);
@@ -199,11 +201,18 @@ export function validateGlossaryEntry(entry) {
     if (new Set(entry.conceptIds).size !== entry.conceptIds.length) errors.push(`${label}.conceptIds: duplicates.`);
   }
   if (entry.kind === "vocab") {
-    if (!WORD.test(entry.en ?? "")) errors.push(`${label}.en: vocabulary words must be lowercase letters (hyphens allowed).`);
+    if (!VOCAB_WORD.test(entry.en ?? "")) errors.push(`${label}.en: vocabulary words must be lowercase letters (hyphens allowed).`);
     if (!LEVEL_BY_ID.has(entry.level)) errors.push(`${label}.level: must be lower, middle or upper.`);
+    if (entry.alsoLevels !== undefined) {
+      const others = entry.alsoLevels;
+      if (!Array.isArray(others) || !others.length || new Set(others).size !== others.length
+        || others.some((id) => !LEVEL_BY_ID.has(id) || id === entry.level)) {
+        errors.push(`${label}.alsoLevels: list the other levels (lower, middle, upper) that also teach this word, without repeating level.`);
+      }
+    }
     if (!POS.test(entry.pos ?? "")) errors.push(`${label}.pos: use n., v., adj., adv., prep., conj. (join with "/" for several).`);
     checkPair(errors, `${label}.example`, entry.exampleEn, entry.exampleZh, { min: 15, max: 240 }, { min: 6, max: 160 });
-    if (isString(entry.exampleEn) && WORD.test(entry.en ?? "")) {
+    if (isString(entry.exampleEn) && VOCAB_WORD.test(entry.en ?? "")) {
       const stem = entry.en.slice(0, Math.max(4, entry.en.length - 3)).toLowerCase();
       if (!entry.exampleEn.toLowerCase().includes(stem)) errors.push(`${label}.exampleEn: must use the word (or an inflected form).`);
     }
@@ -212,7 +221,7 @@ export function validateGlossaryEntry(entry) {
       else entry.synonyms.forEach((word) => { if (!isString(word) || !/^[a-z]+(?:[ -][a-z]+)*$/.test(word)) errors.push(`${label}.synonyms: "${word}" must be lowercase English.`); });
     }
   } else if (entry.kind === "math" || entry.kind === "literary") {
-    if (entry.pos !== undefined || entry.level !== undefined) errors.push(`${label}: pos/level are only for vocabulary entries.`);
+    if (entry.pos !== undefined || entry.level !== undefined || entry.alsoLevels !== undefined) errors.push(`${label}: pos/level/alsoLevels are only for vocabulary entries.`);
   }
   return errors;
 }
