@@ -1,16 +1,16 @@
 // Language-aware text helpers. `getLanguage()` returns "both", "zh" or "en".
 
-import { UI_TEXT } from "./ui-text.mjs?v=202612140639";
-import { escapeHtml } from "./rich-text.mjs?v=202612140639";
+import { UI_TEXT } from "./ui-text.mjs?v=202612140700";
+import { escapeHtml } from "./rich-text.mjs?v=202612140700";
 import {
-  LEVEL_BY_ID,
+  SCOPE_BY_ID,
   SECTION_BY_ID,
   TYPE_BY_ID,
   DIFFICULTY_BY_ID,
   STRAND_BY_ID,
   GENRE_BY_ID,
   GLOSSARY_KINDS
-} from "./taxonomy.mjs?v=202612140639";
+} from "./taxonomy.mjs?v=202612140700";
 
 export function createI18n(getLanguage) {
   // Plain text (attributes, textContent). "both" joins with " / ".
@@ -52,9 +52,9 @@ export function createI18n(getLanguage) {
     uiText,
     uiHtml,
     uiPair,
-    levelText: (id) => label(LEVEL_BY_ID.get(id), id),
-    levelPair: (id) => pair(LEVEL_BY_ID.get(id), id),
-    levelShort: (id) => plainTextPair(LEVEL_BY_ID.get(id)?.zh ?? id, LEVEL_BY_ID.get(id)?.shortEn ?? id),
+    levelText: (id) => label(SCOPE_BY_ID.get(id), id),
+    levelPair: (id) => pair(SCOPE_BY_ID.get(id), id),
+    levelShort: (id) => plainTextPair(SCOPE_BY_ID.get(id)?.zh ?? id, SCOPE_BY_ID.get(id)?.shortEn ?? id),
     sectionText: (id) => label(SECTION_BY_ID.get(id), id),
     sectionPair: (id) => pair(SECTION_BY_ID.get(id), id),
     typeText: (id) => label(TYPE_BY_ID.get(id), id),

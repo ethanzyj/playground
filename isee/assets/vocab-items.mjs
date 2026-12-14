@@ -11,8 +11,8 @@
 // A builder returns null rather than an item that breaks a red line of section 5.2: one right answer only,
 // wrong choices of the same part of speech, at most one look-alike, lengths within ±50% of the answer.
 
-import { blankSentence, findForms, lower, PLAIN_WORD, sameFamily, sharesMeaning, shuffle, TOKEN, wordForms } from "./word-practice.mjs?v=202612140639";
-import { contentWords, dice, jaccard, rootKeys } from "./vocab-method.mjs?v=202612140639";
+import { blankSentence, findForms, lower, PLAIN_WORD, sameFamily, sharesMeaning, shuffle, TOKEN, wordForms } from "./word-practice.mjs?v=202612140700";
+import { contentWords, dice, jaccard, rootKeys } from "./vocab-method.mjs?v=202612140700";
 
 export const ITEM_KINDS = ["T1def", "T1syn", "T2", "T3", "T4", "T5meaning", "T5odd", "T6", "T7", "T8"];
 export const ABILITY_OF = { T1def: "C1", T1syn: "C2", T2: "C2", T3: "C4", T4: "C3", T5meaning: "C6", T5odd: "C6", T6: "C5" };

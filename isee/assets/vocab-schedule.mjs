@@ -11,9 +11,9 @@
 // The state is one JSON object in the given store (this browser only). The clock and the random seed can be
 // fixed, so the tests replay weeks of study in milliseconds.
 
-import { ABILITIES, addDays, DAY_MS, dayKey, dayNumber, fnv1a, rootsFit, VOCAB_CONFIG } from "./vocab-method.mjs?v=202612140639";
-import { buildItem, difficultyOf, gradeItem, orderItems, rootSpelling } from "./vocab-items.mjs?v=202612140639";
-import { seededRng, shuffle } from "./word-practice.mjs?v=202612140639";
+import { ABILITIES, addDays, DAY_MS, dayKey, dayNumber, fnv1a, rootsFit, VOCAB_CONFIG } from "./vocab-method.mjs?v=202612140700";
+import { buildItem, difficultyOf, gradeItem, orderItems, rootSpelling } from "./vocab-items.mjs?v=202612140700";
+import { seededRng, shuffle } from "./word-practice.mjs?v=202612140700";
 
 export const STATE_VERSION = 1;
 // Errors that say the word is not known yet (section 7); E6 (sentence logic) and E7 (time) are not.

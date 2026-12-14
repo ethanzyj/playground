@@ -4505,3 +4505,36 @@ body[data-auth-gate="open"] .account-actions {
     animation-timing-function: steps(5, end);
   }
 }
+
+.level-picker {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.level-picker p {
+  margin: 0 0 0.75rem;
+}
+
+.level-picker-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.quiz-sample-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.quiz-sample-links[hidden] {
+  display: none;
+}
+
+.essay-prompt-level {
+  margin: 0 0 0.35rem;
+}

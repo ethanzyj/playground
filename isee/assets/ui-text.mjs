@@ -10,6 +10,14 @@ export const UI_TEXT = {
   },
   examFacts: { en: "Exam facts", zh: "考试信息" },
   chooseLevel: { en: "Choose your ISEE level", zh: "选择 ISEE 级别" },
+  pickLevelTimed: {
+    en: "Timed practice follows one level's real exam pace and question pool. Pick a level to begin:",
+    zh: "限时练习按单个级别的真实考试节奏和题库进行，请先选择一个级别："
+  },
+  pickLevelVocab: {
+    en: "The Vocab System plans one level at a time: its word sets and review boxes are kept per level. Pick the level to study:",
+    zh: "词汇系统一次只安排一个级别：单词分组和复习盒子按级别分开保存。请选择要学习的级别："
+  },
   levelLockedTitle: { en: "Finish or close the timed test to change level", zh: "请先完成或关闭限时测试，再切换级别" },
   factNoPenalty: { en: "No penalty for wrong answers", zh: "答错不扣分" },
   factNoCalculator: { en: "No calculator", zh: "不可使用计算器" },
